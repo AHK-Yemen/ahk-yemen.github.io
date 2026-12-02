@@ -1,0 +1,665 @@
+"use strict";
+
+(function () {
+  const content = window.AHK_CONTENT;
+  const SVG = "http://www.w3.org/2000/svg";
+  const state = { lang: document.documentElement.lang === "en" ? "en" : "ar" };
+  const menuToggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("site-nav");
+
+  const ICON_PATHS = {
+    facebook: ["M14 7h3V4h-3c-2 0-3.2 1.3-3.2 3.2V9H8v3h2.8v8h3v-8H17l.5-3h-3.7V7.6c0-.4.3-.6.7-.6z"],
+    x: ["M5 5l14 14", "M19 5 5 19"],
+    linkedin: ["M6 10v8", "M6 6.5v.2", "M11 18v-5.2c0-1.6 2.2-1.8 2.2 0V18", "M11 10v8", "M16.2 18v-4.2c0-2 2.6-2.2 2.6.2V18"],
+    tiktok: ["M10 16.5a2.2 2.2 0 1 0 2.2 2.2V7.2l6.2-1.5v5.2", "M18.4 13.2a2.2 2.2 0 1 0 2.2 2.2V6"],
+    threads: ["M12 4.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4z", "M9.4 12.2c.3-1.5 1.3-2.5 2.8-2.5 1.7 0 2.6 1.1 2.6 2.6 0 2.2-1.5 3.4-3.5 3.4-.8 0-1.5-.2-2.1-.6"],
+    techline: ["M4.5 16.5 12 6.5l7.5 10", "M8.2 16.5h7.6"]
+  };
+
+  function ui(path) {
+    const parts = path.split(".");
+    let node = content && content.ui ? content.ui[state.lang] : null;
+    for (let i = 0; i < parts.length; i += 1) node = node ? node[parts[i]] : "";
+    return typeof node === "string" ? node : "";
+  }
+
+  function text(value) {
+    if (value == null) return "";
+    if (typeof value === "string") return value.trim();
+    const picked = value[state.lang] || value.ar || value.en || "";
+    return typeof picked === "string" ? picked.trim() : "";
+  }
+
+  function safeUrl(value) {
+    if (!value || typeof value !== "string") return "";
+    const raw = value.trim();
+    if (!raw || raw.length > 500 || raw.indexOf("//") === 0) return "";
+    if (/^(assets|images)\//i.test(raw) && !/\\|\s|javascript:/i.test(raw)) return raw;
+    try {
+      const parsed = new URL(raw, window.location.href);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:" || parsed.protocol === "mailto:" || parsed.protocol === "tel:") {
+        return raw;
+      }
+    } catch (error) {
+      return "";
+    }
+    return "";
+  }
+
+  function isWebLink(url) {
+    return /^https?:/i.test(url);
+  }
+
+  function iconSvg(id) {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("icon");
+    (ICON_PATHS[id] || ICON_PATHS.techline).forEach(function (d) {
+      const path = document.createElementNS(SVG, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", "1.7");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  function externalize(anchor) {
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    const hint = document.createElement("span");
+    hint.className = "sr-only";
+    hint.textContent = " (" + ui("external") + ")";
+    anchor.append(hint);
+  }
+
+  function fillStaticText() {
+    document.querySelectorAll("[data-t]").forEach(function (node) {
+      const value = ui(node.getAttribute("data-t"));
+      if (value) node.textContent = value;
+    });
+    const galleryLead = document.getElementById("gallery-lead");
+    if (galleryLead && !ui("gallery.lead")) galleryLead.hidden = true;
+  }
+
+  function setMeta() {
+    document.title = ui("meta.title");
+    const description = ui("meta.description");
+    const desc = document.querySelector('meta[name="description"]');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (desc) desc.setAttribute("content", description);
+    if (ogTitle) ogTitle.setAttribute("content", ui("meta.title"));
+    if (ogDesc) ogDesc.setAttribute("content", description);
+    if (ogLocale) ogLocale.setAttribute("content", state.lang === "ar" ? "ar" : "en");
+    if (themeColor) {
+      themeColor.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#101010" : "#F5F1E8");
+    }
+    nav.setAttribute("aria-label", ui("nav.label"));
+    document.getElementById("lang-switch").setAttribute("aria-label", ui("langGroup"));
+  }
+
+  function renderIdentity() {
+    const profile = content.profile;
+    const primary = state.lang;
+    const secondary = primary === "ar" ? "en" : "ar";
+    const name = document.getElementById("person-name");
+    const alt = document.getElementById("person-name-alt");
+    name.textContent = profile.name[primary] || "";
+    name.lang = primary;
+    name.dir = primary === "ar" ? "rtl" : "ltr";
+    alt.textContent = profile.name[secondary] || "";
+    alt.lang = secondary;
+    alt.dir = secondary === "ar" ? "rtl" : "ltr";
+    const employer = document.getElementById("employer-line");
+    if (employer) employer.textContent = text(profile.employer);
+    const since = document.getElementById("career-since");
+    if (since) since.textContent = text(profile.since);
+    document.getElementById("person-title-ar").textContent = profile.title.ar;
+    document.getElementById("person-title-en").textContent = profile.title.en;
+    document.getElementById("hero-slogan").textContent = text(profile.headline);
+    document.getElementById("hero-summary").textContent = text(profile.summary);
+    document.getElementById("brand-name").textContent = text(profile.shortName);
+    document.getElementById("footer-name").textContent = text(profile.identity) || text(profile.name);
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+    const photo = document.getElementById("portrait-img");
+    if (photo) photo.alt = text(profile.photoAlt) || text(profile.name);
+  }
+
+  function renderAbout() {
+    const root = document.getElementById("about-prose");
+    root.replaceChildren();
+    const paragraphs = content.about && content.about.paragraphs ? content.about.paragraphs[state.lang] : [];
+    (paragraphs || []).forEach(function (paragraph) {
+      if (!paragraph) return;
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      root.append(p);
+    });
+  }
+
+  function renderFocus() {
+    const root = document.getElementById("focus-root");
+    root.replaceChildren();
+    const grid = document.createElement("div");
+    grid.className = "domain-grid";
+    (content.focus || []).forEach(function (group) {
+      const card = document.createElement("article");
+      card.className = "domain";
+      const head = document.createElement("div");
+      head.className = "group-head";
+      const title = document.createElement("h3");
+      title.textContent = text(group.label);
+      head.append(title);
+      const kind = text(group.kind);
+      if (kind) {
+        const pill = document.createElement("p");
+        pill.className = "pill";
+        pill.textContent = kind;
+        head.append(pill);
+      }
+      card.append(head);
+      const list = document.createElement("ul");
+      list.className = "chips";
+      (group.items || []).forEach(function (item) {
+        const label = text(item.title);
+        if (!label) return;
+        const li = document.createElement("li");
+        li.textContent = label;
+        list.append(li);
+      });
+      card.append(list);
+      const note = text(group.note);
+      if (note) {
+        const paragraph = document.createElement("p");
+        paragraph.className = "domain-note";
+        paragraph.textContent = note;
+        card.append(paragraph);
+      }
+      grid.append(card);
+    });
+    root.append(grid);
+  }
+
+  function renderCareer() {
+    const root = document.getElementById("career-root");
+    if (!root) return;
+    root.replaceChildren();
+    const list = document.createElement("ol");
+    list.className = "timeline";
+    (content.career || []).forEach(function (item) {
+      const entry = document.createElement("li");
+      if (item.current) entry.className = "is-current";
+      const period = document.createElement("p");
+      period.className = "meta";
+      period.textContent = text(item.period);
+      const heading = document.createElement("h3");
+      heading.textContent = text(item.role);
+      entry.append(period, heading);
+      const organization = text(item.organization);
+      if (organization) {
+        const org = document.createElement("p");
+        org.className = "org";
+        org.textContent = organization;
+        entry.append(org);
+      }
+      const status = text(item.status);
+      if (status) {
+        const pill = document.createElement("p");
+        pill.className = "pill";
+        pill.textContent = status;
+        entry.append(pill);
+      }
+      const summary = text(item.summary);
+      if (summary) {
+        const body = document.createElement("p");
+        body.textContent = summary;
+        entry.append(body);
+      }
+      list.append(entry);
+    });
+    root.append(list);
+  }
+
+  function renderHighlights() {
+    const root = document.getElementById("highlights-root");
+    if (!root) return;
+    root.replaceChildren();
+    (content.highlights || []).forEach(function (item) {
+      const card = document.createElement("article");
+      card.className = "card work-card";
+      const heading = document.createElement("h3");
+      heading.textContent = text(item.title);
+      const body = document.createElement("p");
+      body.textContent = text(item.summary);
+      card.append(heading, body);
+      root.append(card);
+    });
+  }
+
+  function renderEducation() {
+    const root = document.getElementById("education-root");
+    const languages = document.getElementById("language-root");
+    const actions = document.getElementById("cv-actions");
+    const jump = document.getElementById("cv-jump");
+    if (root) {
+      root.replaceChildren();
+      (content.education || []).forEach(function (item) {
+        const card = document.createElement("article");
+        card.className = "card";
+        const heading = document.createElement("h3");
+        heading.textContent = text(item.title);
+        card.append(heading);
+        const detail = text(item.detail);
+        if (detail) {
+          const line = document.createElement("p");
+          line.textContent = detail;
+          card.append(line);
+        }
+        const note = text(item.note);
+        if (note) {
+          const extra = document.createElement("p");
+          extra.className = "domain-note";
+          extra.textContent = note;
+          card.append(extra);
+        }
+        root.append(card);
+      });
+    }
+    if (languages) {
+      languages.replaceChildren();
+      (content.languages || []).forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = text(item.name) + ": " + text(item.level);
+        languages.append(li);
+      });
+    }
+    if (!actions) return;
+    actions.replaceChildren();
+    let count = 0;
+    (content.documents || []).forEach(function (doc) {
+      const href = safeUrl(doc.file);
+      if (!href) return;
+      count += 1;
+      const view = document.createElement("a");
+      view.className = "btn btn-line";
+      view.href = href;
+      view.target = "_blank";
+      view.rel = "noopener noreferrer";
+      view.textContent = text(doc.view);
+      actions.append(view);
+      const save = document.createElement("a");
+      save.className = "btn btn-solid";
+      save.href = href;
+      save.setAttribute("download", doc.filename || "");
+      save.textContent = text(doc.download);
+      actions.append(save);
+    });
+    if (jump) jump.hidden = count === 0;
+    const block = document.getElementById("cv");
+    if (block) block.hidden = count === 0;
+  }
+
+  function renderExperience() {
+    const root = document.getElementById("experience-root");
+    root.replaceChildren();
+    (content.experience || []).forEach(function (item) {
+      const role = text(item.role);
+      const organization = text(item.organization);
+      const period = text(item.period);
+      const summary = text(item.summary);
+      if (!role && !organization && !summary) return;
+      const card = document.createElement("article");
+      card.className = "card";
+      if (role) {
+        const heading = document.createElement("h3");
+        heading.textContent = role;
+        card.append(heading);
+      }
+      const bits = [organization, period].filter(Boolean);
+      if (bits.length) {
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = bits.join(" — ");
+        card.append(meta);
+      }
+      if (summary) {
+        const body = document.createElement("p");
+        body.textContent = summary;
+        card.append(body);
+      }
+      root.append(card);
+    });
+  }
+
+  function workCard(item, linkLabel) {
+    const card = document.createElement("article");
+    card.className = "card work-card";
+    const heading = document.createElement("h3");
+    heading.textContent = text(item.title);
+    if (/[A-Za-z]/.test(heading.textContent) && !/[\u0600-\u06FF]/.test(heading.textContent)) {
+      heading.lang = "en";
+      heading.dir = "ltr";
+    }
+    card.append(heading);
+    const status = text(item.status);
+    if (status) {
+      const pill = document.createElement("p");
+      pill.className = "pill";
+      pill.textContent = status;
+      card.append(pill);
+    }
+    const summary = text(item.summary);
+    if (summary) {
+      const body = document.createElement("p");
+      body.textContent = summary;
+      card.append(body);
+    }
+    const href = safeUrl(item.url);
+    if (href && linkLabel) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = linkLabel;
+      if (isWebLink(href)) externalize(link);
+      card.append(link);
+    }
+    return card;
+  }
+
+  function renderCollection(rootId, items, linkLabel) {
+    const root = document.getElementById(rootId);
+    if (!root) return 0;
+    root.replaceChildren();
+    const visible = (items || []).filter(function (item) {
+      return text(item.title) || text(item.summary);
+    });
+    visible.forEach(function (item) { root.append(workCard(item, linkLabel)); });
+    return visible.length;
+  }
+
+  function renderGallery() {
+    const section = document.getElementById("gallery");
+    const link = nav.querySelector('a[href="#gallery"]');
+    const count = renderCollection("gallery-root", content.gallery, ui("gallery.visit"));
+    if (section) section.hidden = count === 0;
+    if (link) link.hidden = count === 0;
+  }
+
+  function renderArticles() {
+    const root = document.getElementById("writing-root");
+    root.replaceChildren();
+    (content.articles || []).forEach(function (item) {
+      const title = text(item.title);
+      const paragraphs = item.body && item.body[state.lang] ? item.body[state.lang] : [];
+      if (!title && !paragraphs.length) return;
+      const card = document.createElement("article");
+      card.className = "article-card";
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      card.append(heading);
+      if (typeof item.date === "string" && item.date.trim()) {
+        const time = document.createElement("p");
+        time.className = "meta";
+        time.textContent = item.date.trim();
+        card.append(time);
+      }
+      paragraphs.forEach(function (paragraph) {
+        if (!paragraph) return;
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        card.append(p);
+      });
+      root.append(card);
+    });
+  }
+
+  function renderVenture() {
+    const venture = content.venture || {};
+    document.getElementById("techline-title").textContent = venture.name || "TECHLINE YEMEN";
+    document.getElementById("venture-status").textContent = text(venture.status);
+    document.getElementById("venture-slogan").textContent = text(venture.slogan);
+    const cover = document.getElementById("venture-cover");
+    if (cover) cover.alt = text(venture.coverAlt) || venture.name || "";
+    const body = document.getElementById("venture-body");
+    body.replaceChildren();
+    const summary = text(venture.summary);
+    if (summary) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = summary;
+      body.append(paragraph);
+    }
+    const notes = venture.notes && venture.notes[state.lang] ? venture.notes[state.lang] : [];
+    if (notes.length) {
+      const list = document.createElement("ul");
+      list.className = "notes";
+      notes.forEach(function (note) {
+        if (!note) return;
+        const li = document.createElement("li");
+        li.textContent = note;
+        list.append(li);
+      });
+      body.append(list);
+    }
+    const actions = document.getElementById("venture-actions");
+    actions.replaceChildren();
+    const href = safeUrl(venture.url);
+    if (href) {
+      const link = document.createElement("a");
+      link.className = "btn btn-solid";
+      link.href = href;
+      link.textContent = ui("venture.visit");
+      if (isWebLink(href)) externalize(link);
+      actions.append(link);
+    }
+  }
+
+  function validEmail(value) {
+    return typeof value === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  }
+
+  function validPhone(value) {
+    return typeof value === "string" && /^\+?[0-9][0-9\s()-]{5,}$/.test(value.trim());
+  }
+
+  function renderSocial(container, mode) {
+    if (!container) return;
+    if (mode !== "rows") container.replaceChildren();
+    const list = document.createElement("ul");
+    list.className = mode === "rows" ? "social-rows" : "social-list";
+    if (mode !== "rows") list.setAttribute("aria-label", ui("footer.social"));
+    (content.profile.social || []).forEach(function (entry) {
+      const href = safeUrl(entry.url);
+      if (!href || !entry.label) return;
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = href;
+      link.className = mode === "rows" ? "social-row" : "social-link";
+      link.setAttribute("aria-label", entry.label);
+      link.append(iconSvg(entry.id));
+      const label = document.createElement("span");
+      label.textContent = entry.label;
+      link.append(label);
+      if (isWebLink(href)) externalize(link);
+      item.append(link);
+      list.append(item);
+    });
+    if (list.childElementCount) container.append(list);
+  }
+
+  function renderContact() {
+    const root = document.getElementById("contact-root");
+    root.replaceChildren();
+    const profile = content.profile;
+    const extra = document.createElement("div");
+    extra.className = "contact-extra";
+    const note = text(profile.contactNote);
+    if (note) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = note;
+      extra.append(paragraph);
+    }
+    if (validEmail(profile.email)) {
+      const link = document.createElement("a");
+      link.href = "mailto:" + profile.email.trim();
+      link.textContent = profile.email.trim();
+      extra.append(link);
+    }
+    if (validPhone(profile.phone)) {
+      const link = document.createElement("a");
+      link.href = "tel:" + profile.phone.trim().replace(/[^\d+]/g, "");
+      link.textContent = profile.phone.trim();
+      extra.append(link);
+    }
+    if (validPhone(profile.whatsapp)) {
+      const digits = profile.whatsapp.trim().replace(/\D/g, "");
+      if (digits) {
+        const link = document.createElement("a");
+        link.href = "https://wa.me/" + digits;
+        link.textContent = profile.whatsapp.trim();
+        externalize(link);
+        extra.append(link);
+      }
+    }
+    if (extra.childElementCount) root.append(extra);
+    renderSocial(root, "rows");
+  }
+
+  function syncControls() {
+    document.querySelectorAll("#lang-switch [data-lang]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-lang") === state.lang ? "true" : "false");
+    });
+    const dark = document.documentElement.dataset.theme === "dark";
+    document.getElementById("theme-toggle").setAttribute("aria-pressed", dark ? "true" : "false");
+    document.getElementById("theme-label").textContent = dark ? ui("themeToLight") : ui("themeToDark");
+    const open = nav.classList.contains("is-open");
+    document.getElementById("menu-label").textContent = open ? ui("menuClose") : ui("menuOpen");
+  }
+
+  function render() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    fillStaticText();
+    setMeta();
+    renderIdentity();
+    renderAbout();
+    renderFocus();
+    renderExperience();
+    renderCareer();
+    renderHighlights();
+    renderEducation();
+    renderCollection("projects-root", content.projects, ui("projects.visit"));
+    renderGallery();
+    renderVenture();
+    renderArticles();
+    renderSocial(document.getElementById("hero-social"), "icons");
+    renderContact();
+    renderSocial(document.getElementById("footer-social"), "icons");
+    syncControls();
+  }
+
+  function setLang(lang) {
+    if (lang !== "ar" && lang !== "en") return;
+    state.lang = lang;
+    try { localStorage.setItem("ahk-lang", lang); } catch (error) {}
+    render();
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("ahk-theme", theme); } catch (error) {}
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#101010" : "#F5F1E8");
+    syncControls();
+  }
+
+  function closeMenu(returnFocus) {
+    nav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
+    document.getElementById("menu-label").textContent = ui("menuOpen");
+    if (returnFocus) menuToggle.focus();
+  }
+
+  function bind() {
+    document.getElementById("lang-switch").addEventListener("click", function (event) {
+      const button = event.target.closest("[data-lang]");
+      if (!button) return;
+      setLang(button.getAttribute("data-lang"));
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    menuToggle.addEventListener("click", function () {
+      const open = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("menu-open", open);
+      document.getElementById("menu-label").textContent = open ? ui("menuClose") : ui("menuOpen");
+    });
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeMenu(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) closeMenu(true);
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1280) closeMenu(false);
+    });
+
+    const photo = document.getElementById("portrait-img");
+    if (photo) {
+      photo.addEventListener("error", function () {
+        const frame = document.getElementById("portrait-frame");
+        frame.replaceChildren();
+        const holder = document.createElement("div");
+        holder.className = "portrait-placeholder";
+        holder.textContent = content.profile.mark || "AHK";
+        frame.append(holder);
+      });
+    }
+
+    const links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (link) {
+            if (link.hidden) return;
+            if (link.getAttribute("href") === "#" + entry.target.id) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-45% 0px -48% 0px", threshold: 0.01 });
+      links.forEach(function (link) {
+        const section = document.querySelector(link.getAttribute("href"));
+        if (section) observer.observe(section);
+      });
+    }
+  }
+
+  try {
+    if (!content || !content.profile || !content.ui) throw new Error("Missing content");
+    bind();
+    render();
+  } catch (error) {
+    console.error(error);
+    const main = document.querySelector("main");
+    if (main) {
+      const note = document.createElement("p");
+      note.className = "lead";
+      note.textContent = "تعذر عرض المحتوى. / The page could not be rendered.";
+      main.prepend(note);
+    }
+  }
+})();
