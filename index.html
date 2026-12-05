@@ -46,16 +46,22 @@
         </span>
       </a>
 
-      <nav id="site-nav" class="nav" aria-label="أقسام الموقع">
-        <a href="#home" data-t="nav.home">الرئيسية</a>
-        <a href="#about" data-t="nav.about">نبذة</a>
-        <a href="#experience" data-t="nav.experience">الخبرات</a>
-        <a href="#career" data-t="nav.career">المسيرة</a>
-        <a href="#projects" data-t="nav.projects">المشاريع</a>
-        <a href="#gallery" data-t="nav.gallery" hidden>المعرض</a>
-        <a href="#techline" data-t="nav.techline">TECHLINE</a>
-        <a href="#writing" data-t="nav.writing">المحتوى</a>
-        <a href="#contact" data-t="nav.contact">التواصل</a>
+      <nav id="site-nav" class="nav header-nav" aria-label="أقسام الموقع">
+        <a class="nav-chip" href="#home" data-t="nav.home">الرئيسية</a>
+        <a class="nav-chip" href="#about" data-t="nav.about">نبذة</a>
+        <a class="nav-chip" href="#ecosystem" data-t="nav.ecosystem">المنظومة</a>
+        <a class="nav-chip" href="#digital-services" data-t="nav.services">الخدمات</a>
+        <a class="nav-chip" href="#digital-products" data-t="nav.products">المنتجات</a>
+        <a class="nav-chip nav-chip-store" href="#techline">
+          <svg class="icon nav-chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h2.2l1.5 9.2h9.8l1.8-6.4H8"/>
+            <path d="M9.2 19.2a1.1 1.1 0 1 0 0.02 0"/>
+            <path d="M16.4 19.2a1.1 1.1 0 1 0 0.02 0"/>
+          </svg>
+          <span data-t="nav.store">المتجر</span>
+        </a>
+        <a class="nav-chip" href="#career" data-t="nav.career">المسيرة</a>
+        <a class="nav-chip" href="#contact" data-t="nav.contact">التواصل</a>
       </nav>
 
       <div class="header-tools">
@@ -72,10 +78,6 @@
             <path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/>
           </svg>
           <span class="sr-only" id="theme-label">تفعيل الوضع الفاتح</span>
-        </button>
-        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
-          <span class="bars" aria-hidden="true"></span>
-          <span class="sr-only" id="menu-label">فتح القائمة</span>
         </button>
       </div>
     </div>
@@ -99,7 +101,7 @@
           <p class="lead" id="hero-summary">أجمع بين الخبرة المؤسسية والإدارة الحديثة والابتكار التقني، وأسعى إلى تحويل الأفكار والتقنيات إلى حلول عملية تدعم تطوير الأعمال والكفاءة التشغيلية.</p>
           <div class="actions">
             <a class="btn btn-solid" href="#career"><span data-t="cta.career">المسيرة المهنية</span></a>
-            <a class="btn btn-line" href="#projects"><span data-t="cta.projects">المشاريع</span></a>
+            <a class="btn btn-line" href="#ecosystem"><span data-t="cta.ecosystem">المنظومة</span></a>
             <a class="btn btn-line" href="#contact"><span data-t="cta.contact">التواصل</span></a>
             <a class="btn btn-line" href="#cv" id="cv-jump"><span data-t="cta.cv">السيرة الذاتية</span></a>
           </div>
@@ -118,6 +120,70 @@
         <p class="kicker" data-t="about.kicker">نبذة</p>
         <h2 id="about-title" data-t="about.title">النبذة المهنية</h2>
         <div class="prose" id="about-prose"></div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="ecosystem.kicker">المنظومة</p>
+          <h2 id="ecosystem-title" lang="en" dir="ltr">AHK Personal AI Ecosystem</h2>
+          <p class="slogan" id="ecosystem-headline" data-t="ecosystem.headline">ثلاثة مسارات، ورؤية واحدة.</p>
+          <p class="lead" data-t="ecosystem.vision">تحويل المعرفة والتقنية إلى قيمة عملية.</p>
+        </div>
+        <div class="cards cards-3" id="tracks-root"></div>
+        <p class="ecosystem-note" id="marketing-note"></p>
+      </div>
+    </section>
+
+    <section class="section" id="digital-services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="services.kicker">المسار الثاني</p>
+          <h2 id="services-title" lang="en" dir="ltr">AHK Digital Services</h2>
+          <p class="lead" data-t="services.lead">الخدمات الرقمية والأتمتة والعمل الحر. الحالة: قيد التجهيز.</p>
+        </div>
+        <ul class="chips" id="services-areas"></ul>
+        <div id="gallery-block" hidden>
+          <div class="subsection-head">
+            <h3 data-t="gallery.title">معرض نماذج Excel</h3>
+            <p class="gallery-notice" data-t="gallery.notice">نموذج تجريبي باستخدام بيانات اصطناعية لأغراض عرض القدرات الفنية، وليس بيانات عميل أو جهة عمل.</p>
+            <p class="lead" id="gallery-lead" data-t="gallery.lead">نماذج تجريبية ببيانات اصطناعية. ليست أعمالاً منفذة لعملاء أو جهة العمل.</p>
+          </div>
+          <div class="cards cards-3" id="gallery-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="digital-products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="products.kicker">المسار الثالث</p>
+          <h2 id="products-title" lang="en" dir="ltr">AHK Digital Products</h2>
+          <p class="lead" data-t="products.lead">التطبيقات والأنظمة والمنتجات البرمجية الشخصية ضمن محفظة قيد التطوير والتحسين.</p>
+        </div>
+        <div class="cards cards-2" id="products-root"></div>
+      </div>
+    </section>
+
+    <section class="section" id="techline" aria-labelledby="techline-title">
+      <div class="wrap">
+        <article class="venture">
+          <img class="venture-cover" id="venture-cover" src="assets/images/opt/techline-cover.jpg" width="1800" height="600" alt="الغلاف التعريفي لمشروع TECHLINE YEMEN" decoding="async" loading="lazy">
+          <div class="venture-main">
+            <img class="venture-logo" src="assets/images/opt/techline-logo.png" width="512" height="512" alt="شعار TECHLINE YEMEN" decoding="async" loading="lazy">
+            <div>
+              <p class="kicker" data-t="venture.kicker">مشروع تجاري</p>
+              <div class="venture-head">
+                <h2 id="techline-title" lang="en" dir="ltr">TECHLINE YEMEN</h2>
+                <p class="pill" id="venture-status">قيد التأسيس</p>
+              </div>
+              <p class="slogan" id="venture-slogan">منتجات ذكية لحياة أكثر سهولة.</p>
+              <div id="venture-body"></div>
+              <div id="venture-actions"></div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -172,49 +238,6 @@
       </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker" data-t="projects.kicker">المشاريع</p>
-          <h2 id="projects-title" data-t="projects.title">المشاريع الشخصية</h2>
-          <p class="lead" data-t="projects.lead">أعمال أبنيها بصفة شخصية. لا يُعرض رابط تشغيل إلا عند وجوده.</p>
-        </div>
-        <div class="cards cards-2" id="projects-root"></div>
-      </div>
-    </section>
-
-    <section class="section" id="gallery" aria-labelledby="gallery-title" hidden>
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker" data-t="gallery.kicker">المعرض</p>
-          <h2 id="gallery-title" data-t="gallery.title">معرض التطبيقات والمواقع</h2>
-          <p class="lead" id="gallery-lead" data-t="gallery.lead"></p>
-        </div>
-        <div class="cards cards-2" id="gallery-root"></div>
-      </div>
-    </section>
-
-    <section class="section" id="techline" aria-labelledby="techline-title">
-      <div class="wrap">
-        <article class="venture">
-          <img class="venture-cover" id="venture-cover" src="assets/images/opt/techline-cover.jpg" width="1800" height="600" alt="الغلاف التعريفي لمشروع TECHLINE YEMEN" decoding="async" loading="lazy">
-          <div class="venture-main">
-            <img class="venture-logo" src="assets/images/opt/techline-logo.png" width="512" height="512" alt="شعار TECHLINE YEMEN" decoding="async" loading="lazy">
-            <div>
-              <p class="kicker" data-t="venture.kicker">مشروع تجاري</p>
-              <div class="venture-head">
-                <h2 id="techline-title" lang="en" dir="ltr">TECHLINE YEMEN</h2>
-                <p class="pill" id="venture-status">قيد التأسيس</p>
-              </div>
-              <p class="slogan" id="venture-slogan">منتجات ذكية لحياة أكثر سهولة.</p>
-              <div id="venture-body"></div>
-              <div id="venture-actions"></div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section class="section" id="writing" aria-labelledby="writing-title">
       <div class="wrap narrow">
         <div class="section-head">
@@ -235,6 +258,11 @@
       </div>
     </section>
   </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" data-t="gallery.close">إغلاق</button>
+    <img id="lightbox-img" alt="" width="1584" height="848" decoding="async">
+  </div>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">

@@ -4,7 +4,6 @@
   const content = window.AHK_CONTENT;
   const SVG = "http://www.w3.org/2000/svg";
   const state = { lang: document.documentElement.lang === "en" ? "en" : "ar" };
-  const menuToggle = document.getElementById("menu-toggle");
   const nav = document.getElementById("site-nav");
 
   const ICON_PATHS = {
@@ -13,7 +12,14 @@
     linkedin: ["M6 10v8", "M6 6.5v.2", "M11 18v-5.2c0-1.6 2.2-1.8 2.2 0V18", "M11 10v8", "M16.2 18v-4.2c0-2 2.6-2.2 2.6.2V18"],
     tiktok: ["M10 16.5a2.2 2.2 0 1 0 2.2 2.2V7.2l6.2-1.5v5.2", "M18.4 13.2a2.2 2.2 0 1 0 2.2 2.2V6"],
     threads: ["M12 4.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4z", "M9.4 12.2c.3-1.5 1.3-2.5 2.8-2.5 1.7 0 2.6 1.1 2.6 2.6 0 2.2-1.5 3.4-3.5 3.4-.8 0-1.5-.2-2.1-.6"],
-    techline: ["M4.5 16.5 12 6.5l7.5 10", "M8.2 16.5h7.6"]
+    techline: ["M4.5 16.5 12 6.5l7.5 10", "M8.2 16.5h7.6"],
+    store: [
+      "M4 6h2.2l1.5 9.2h9.8l1.8-6.4H8",
+      "M9.2 19.2a1.1 1.1 0 1 0 0.02 0",
+      "M16.4 19.2a1.1 1.1 0 1 0 0.02 0"
+    ],
+    services: ["M4 7h16", "M4 12h16", "M4 17h10"],
+    products: ["M7 4h10v16H7z", "M10 8h4", "M10 12h4"]
   };
 
   function ui(path) {
@@ -82,8 +88,152 @@
       const value = ui(node.getAttribute("data-t"));
       if (value) node.textContent = value;
     });
-    const galleryLead = document.getElementById("gallery-lead");
-    if (galleryLead && !ui("gallery.lead")) galleryLead.hidden = true;
+  }
+
+  function renderEcosystem() {
+    const eco = content.ecosystem || {};
+    const headline = document.getElementById("ecosystem-headline");
+    if (headline) headline.textContent = text(eco.headline) || ui("ecosystem.headline");
+    const note = document.getElementById("marketing-note");
+    if (note) {
+      const noteText = text(eco.marketingNote);
+      note.textContent = noteText;
+      note.hidden = !noteText;
+    }
+    const root = document.getElementById("tracks-root");
+    if (!root) return;
+    root.replaceChildren();
+    (eco.tracks || []).forEach(function (track) {
+      const card = document.createElement("article");
+      card.className = "card work-card track-card";
+      const mark = document.createElement("div");
+      mark.className = "track-icon";
+      mark.setAttribute("aria-hidden", "true");
+      mark.append(iconSvg(track.icon || "techline"));
+      card.append(mark);
+      const heading = document.createElement("h3");
+      heading.textContent = text(track.title);
+      if (/[A-Za-z]/.test(heading.textContent) && !/[\u0600-\u06FF]/.test(heading.textContent)) {
+        heading.lang = "en";
+        heading.dir = "ltr";
+      }
+      card.append(heading);
+      const status = text(track.status);
+      if (status) {
+        const pill = document.createElement("p");
+        pill.className = "pill";
+        pill.textContent = status;
+        card.append(pill);
+      }
+      const summary = text(track.summary);
+      if (summary) {
+        const body = document.createElement("p");
+        body.textContent = summary;
+        card.append(body);
+      }
+      const href = track.href || "";
+      if (href && /^#[\w-]+$/.test(href)) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = ui("ecosystem.open");
+        card.append(link);
+      }
+      root.append(card);
+    });
+  }
+
+  function renderServices() {
+    const root = document.getElementById("services-areas");
+    if (!root) return;
+    root.replaceChildren();
+    const areas = content.services && content.services.areas ? content.services.areas : [];
+    areas.forEach(function (area) {
+      const item = document.createElement("li");
+      item.textContent = text(area);
+      root.append(item);
+    });
+  }
+
+  function openLightbox(src, alt) {
+    const box = document.getElementById("lightbox");
+    const img = document.getElementById("lightbox-img");
+    if (!box || !img || !src) return;
+    img.src = src;
+    img.alt = alt || "";
+    box.hidden = false;
+    document.body.classList.add("lightbox-open");
+    const closeBtn = document.getElementById("lightbox-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    const box = document.getElementById("lightbox");
+    const img = document.getElementById("lightbox-img");
+    if (!box) return;
+    box.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    if (img) {
+      img.removeAttribute("src");
+      img.alt = "";
+    }
+  }
+
+  function renderGallery() {
+    const block = document.getElementById("gallery-block");
+    const root = document.getElementById("gallery-root");
+    const enabled = content.galleryEnabled === true;
+    if (block) block.hidden = !enabled;
+    if (!root) return;
+    root.replaceChildren();
+    if (!enabled) return;
+    (content.gallery || []).forEach(function (item) {
+      const card = document.createElement("article");
+      card.className = "card work-card gallery-card";
+      const imageSrc = safeUrl(item.image);
+      if (imageSrc) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gallery-thumb";
+        button.setAttribute("aria-label", ui("gallery.zoom") + ": " + text(item.title));
+        const img = document.createElement("img");
+        img.src = imageSrc;
+        img.alt = text(item.imageAlt) || text(item.title);
+        img.loading = "lazy";
+        img.decoding = "async";
+        if (item.width) img.width = item.width;
+        if (item.height) img.height = item.height;
+        button.append(img);
+        button.addEventListener("click", function () {
+          openLightbox(imageSrc, img.alt);
+        });
+        card.append(button);
+      }
+      const heading = document.createElement("h3");
+      heading.textContent = text(item.title);
+      if (/[A-Za-z]/.test(heading.textContent) && !/[\u0600-\u06FF]/.test(heading.textContent)) {
+        heading.lang = "en";
+        heading.dir = "ltr";
+      }
+      card.append(heading);
+      const status = text(item.status);
+      if (status) {
+        const pill = document.createElement("p");
+        pill.className = "pill";
+        pill.textContent = status;
+        card.append(pill);
+      }
+      const summary = text(item.summary);
+      if (summary) {
+        const body = document.createElement("p");
+        body.textContent = summary;
+        card.append(body);
+      }
+      root.append(card);
+    });
+  }
+
+  function renderProducts() {
+    renderCollection("products-root", content.products, ui("products.visit"));
   }
 
   function setMeta() {
@@ -383,14 +533,6 @@
     return visible.length;
   }
 
-  function renderGallery() {
-    const section = document.getElementById("gallery");
-    const link = nav.querySelector('a[href="#gallery"]');
-    const count = renderCollection("gallery-root", content.gallery, ui("gallery.visit"));
-    if (section) section.hidden = count === 0;
-    if (link) link.hidden = count === 0;
-  }
-
   function renderArticles() {
     const root = document.getElementById("writing-root");
     root.replaceChildren();
@@ -537,8 +679,6 @@
     const dark = document.documentElement.dataset.theme === "dark";
     document.getElementById("theme-toggle").setAttribute("aria-pressed", dark ? "true" : "false");
     document.getElementById("theme-label").textContent = dark ? ui("themeToLight") : ui("themeToDark");
-    const open = nav.classList.contains("is-open");
-    document.getElementById("menu-label").textContent = open ? ui("menuClose") : ui("menuOpen");
   }
 
   function render() {
@@ -553,8 +693,10 @@
     renderCareer();
     renderHighlights();
     renderEducation();
-    renderCollection("projects-root", content.projects, ui("projects.visit"));
+    renderEcosystem();
+    renderServices();
     renderGallery();
+    renderProducts();
     renderVenture();
     renderArticles();
     renderSocial(document.getElementById("hero-social"), "icons");
@@ -578,14 +720,6 @@
     syncControls();
   }
 
-  function closeMenu(returnFocus) {
-    nav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("menu-open");
-    document.getElementById("menu-label").textContent = ui("menuOpen");
-    if (returnFocus) menuToggle.focus();
-  }
-
   function bind() {
     document.getElementById("lang-switch").addEventListener("click", function (event) {
       const button = event.target.closest("[data-lang]");
@@ -597,25 +731,21 @@
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
 
-    menuToggle.addEventListener("click", function () {
-      const open = !nav.classList.contains("is-open");
-      nav.classList.toggle("is-open", open);
-      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      document.body.classList.toggle("menu-open", open);
-      document.getElementById("menu-label").textContent = open ? ui("menuClose") : ui("menuOpen");
-    });
-
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) closeMenu(false);
-    });
-
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) closeMenu(true);
+      if (event.key === "Escape") {
+        const box = document.getElementById("lightbox");
+        if (box && !box.hidden) closeLightbox();
+      }
     });
 
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 1280) closeMenu(false);
-    });
+    const lightbox = document.getElementById("lightbox");
+    const lightboxClose = document.getElementById("lightbox-close");
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightbox) {
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) closeLightbox();
+      });
+    }
 
     const photo = document.getElementById("portrait-img");
     if (photo) {
