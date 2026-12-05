@@ -421,28 +421,157 @@ window.AHK_CONTENT = {
     }
   ],
 
-  projects: [
-    {
-      title: { ar: "AHK AI Subscription Manager", en: "AHK AI Subscription Manager" },
-      summary: {
-        ar: "تطبيق شخصي لإدارة اشتراكات الذكاء الاصطناعي، ومتابعة التكاليف وتواريخ التجديد والانتهاء.",
-        en: "A personal application for managing artificial-intelligence subscriptions, and for following costs, renewal dates, and expiry dates."
+  ecosystem: {
+    headline: {
+      ar: "ثلاثة مسارات، ورؤية واحدة.",
+      en: "Three tracks. One vision."
+    },
+    vision: {
+      ar: "تحويل المعرفة والتقنية إلى قيمة عملية.",
+      en: "Turning knowledge and technology into practical value."
+    },
+    marketingNote: {
+      ar: "AHK Digital Marketing Center مبادرة تشغيلية داخلية تدعم المسارات الثلاثة عبر تطوير المحتوى والحضور الرقمي، وليست مساراً تجارياً رابعاً.",
+      en: "AHK Digital Marketing Center is an internal operating initiative that supports the three tracks through content and digital presence. It is not a fourth commercial track."
+    },
+    tracks: [
+      {
+        id: "techline",
+        icon: "store",
+        title: { ar: "TECHLINE YEMEN", en: "TECHLINE YEMEN" },
+        summary: {
+          ar: "التجارة الإلكترونية والمنتجات التقنية. لا توجد منتجات متاحة للبيع حالياً.",
+          en: "E-commerce and technology products. No products are currently available for sale."
+        },
+        status: { ar: "قيد التأسيس", en: "Under establishment" },
+        href: "#techline"
       },
-      status: { ar: "إصدار تجريبي V0.1", en: "Experimental release V0.1" },
+      {
+        id: "services",
+        icon: "services",
+        title: { ar: "AHK Digital Services", en: "AHK Digital Services" },
+        summary: {
+          ar: "الخدمات الرقمية والأتمتة والعمل الحر. قيد التجهيز دون ادعاء توفر خدمات مدفوعة.",
+          en: "Digital services, automation and freelance work. In preparation, with no claim of paid services being available."
+        },
+        status: { ar: "قيد التجهيز", en: "In preparation" },
+        href: "#digital-services"
+      },
+      {
+        id: "products",
+        icon: "products",
+        title: { ar: "AHK Digital Products", en: "AHK Digital Products" },
+        summary: {
+          ar: "التطبيقات والأنظمة والمنتجات البرمجية الشخصية.",
+          en: "Personal applications, systems and software products."
+        },
+        status: { ar: "محفظة قيد التطوير", en: "Portfolio in development" },
+        href: "#digital-products"
+      }
+    ]
+  },
+
+  services: {
+    areas: [
+      { ar: "تطوير أنظمة Excel", en: "Excel systems development" },
+      { ar: "تحليل البيانات ولوحات المؤشرات", en: "Data analysis and dashboards" },
+      { ar: "أتمتة الأعمال الإدارية", en: "Administrative business automation" },
+      { ar: "تطوير الحلول الرقمية المدعومة بالذكاء الاصطناعي", en: "AI-assisted digital solutions" }
+    ]
+  },
+
+  /* معرض Excel: عطّل العرض مؤقتاً عبر galleryEnabled. أعد تفعيله بعد اعتماد المواد المرئية ونسخها إلى assets/images/portfolio/. */
+  galleryEnabled: false,
+
+  gallery: [
+    {
+      title: { ar: "Sales & Profitability — المبيعات والربحية", en: "Sales & Profitability" },
+      summary: {
+        ar: "لوحة مؤشرات تجريبية للمبيعات والتكلفة وإجمالي الربح والهامش والوحدات ببيانات اصطناعية.",
+        en: "An experimental dashboard for sales, cost, gross profit, margin and units using synthetic data."
+      },
+      status: { ar: "نموذج تجريبي", en: "Experimental model" },
+      image: "assets/images/portfolio/sales-profitability.png",
+      imageAlt: {
+        ar: "معاينة نموذج المبيعات والربحية ببيانات اصطناعية",
+        en: "Preview of the sales and profitability model with synthetic data"
+      },
+      width: 1584,
+      height: 824,
       url: ""
     },
     {
-      title: { ar: "AHK Personal Portfolio", en: "AHK Personal Portfolio" },
+      title: { ar: "Inventory & Purchasing — المخزون والمشتريات", en: "Inventory & Purchasing" },
       summary: {
-        ar: "الموقع الشخصي والمهني الذي يعرض الهوية والخبرات والمسيرة المهنية والمشاريع والمحتوى.",
-        en: "The personal professional website presenting identity, experience, the career path, projects and writing."
+        ar: "لوحة مؤشرات تجريبية للمخزون وحدود إعادة الطلب وقيم المشتريات ببيانات اصطناعية.",
+        en: "An experimental dashboard for inventory, reorder points and purchasing values using synthetic data."
       },
-      status: { ar: "قيد التطوير والاستعداد للنشر", en: "In development and preparing for publication" },
+      status: { ar: "نموذج تجريبي", en: "Experimental model" },
+      image: "assets/images/portfolio/inventory-purchasing.png",
+      imageAlt: {
+        ar: "معاينة نموذج المخزون والمشتريات ببيانات اصطناعية",
+        en: "Preview of the inventory and purchasing model with synthetic data"
+      },
+      width: 1584,
+      height: 811,
+      url: ""
+    },
+    {
+      title: { ar: "Cashflow & Expenses — التدفقات النقدية والمصروفات", en: "Cashflow & Expenses" },
+      summary: {
+        ar: "لوحة مؤشرات تجريبية للمقبوضات والمدفوعات وصافي التدفق والرصيد الختامي ببيانات اصطناعية.",
+        en: "An experimental dashboard for receipts, payments, net flow and closing balance using synthetic data."
+      },
+      status: { ar: "نموذج تجريبي", en: "Experimental model" },
+      image: "assets/images/portfolio/cashflow-expenses.png",
+      imageAlt: {
+        ar: "معاينة نموذج التدفقات النقدية والمصروفات ببيانات اصطناعية",
+        en: "Preview of the cashflow and expenses model with synthetic data"
+      },
+      width: 1584,
+      height: 848,
       url: ""
     }
   ],
 
-  gallery: [],
+  products: [
+    {
+      title: { ar: "AHK Personal Portfolio", en: "AHK Personal Portfolio" },
+      summary: {
+        ar: "الموقع الشخصي والمهني الذي يعرض الهوية والخبرات والمسيرة المهنية ومسارات المنظومة.",
+        en: "The personal professional website presenting identity, experience, the career path and the ecosystem tracks."
+      },
+      status: { ar: "منشور", en: "Published" },
+      url: "https://ahk-yemen.github.io/"
+    },
+    {
+      title: { ar: "AHK AI Subscription Manager", en: "AHK AI Subscription Manager" },
+      summary: {
+        ar: "تطبيق شخصي لإدارة اشتراكات الذكاء الاصطناعي ومتابعة التكاليف والتجديدات. ضمن محفظة المشاريع الشخصية قيد التطوير والتحسين.",
+        en: "A personal application for managing AI subscriptions and following costs and renewals. Part of the personal project portfolio under development and refinement."
+      },
+      status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
+      url: ""
+    },
+    {
+      title: { ar: "AHK AI Command Center", en: "AHK AI Command Center" },
+      summary: {
+        ar: "مشروع شخصي ضمن محفظة المنتجات البرمجية قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
+        en: "A personal project within the software-product portfolio under development and refinement. Its detailed status has not yet been confirmed."
+      },
+      status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
+      url: ""
+    },
+    {
+      title: { ar: "AHK LaunchBench", en: "AHK LaunchBench" },
+      summary: {
+        ar: "مشروع شخصي ضمن محفظة المنتجات البرمجية قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
+        en: "A personal project within the software-product portfolio under development and refinement. Its detailed status has not yet been confirmed."
+      },
+      status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
+      url: ""
+    }
+  ],
 
   venture: {
     name: "TECHLINE YEMEN",
@@ -505,12 +634,11 @@ window.AHK_CONTENT = {
         label: "أقسام الموقع",
         home: "الرئيسية",
         about: "نبذة",
-        experience: "الخبرات",
+        ecosystem: "المنظومة",
+        services: "الخدمات",
+        products: "المنتجات",
+        store: "المتجر",
         career: "المسيرة",
-        projects: "المشاريع",
-        gallery: "المعرض",
-        techline: "TECHLINE",
-        writing: "المحتوى",
         contact: "التواصل"
       },
       menuOpen: "فتح القائمة",
@@ -520,7 +648,7 @@ window.AHK_CONTENT = {
       themeToLight: "تفعيل الوضع الفاتح",
       external: "يفتح في تبويب جديد",
       hero: { kicker: "AHK" },
-      cta: { career: "المسيرة المهنية", projects: "المشاريع", contact: "التواصل", cv: "السيرة الذاتية" },
+      cta: { career: "المسيرة المهنية", ecosystem: "المنظومة", contact: "التواصل", cv: "السيرة الذاتية" },
       about: { kicker: "نبذة", title: "النبذة المهنية" },
       experience: {
         kicker: "الخبرات",
@@ -544,17 +672,27 @@ window.AHK_CONTENT = {
         languages: "اللغات"
       },
       cv: { title: "السيرة الذاتية" },
-      projects: {
-        kicker: "المشاريع",
-        title: "الأعمال والمشاريع الشخصية",
-        lead: "مشاريع شخصية وتجارية قيد البناء أو التأسيس. التجارة والاستيراد مجال استكشاف، لا منشأة مسجلة.",
+      ecosystem: {
+        kicker: "المنظومة",
+        headline: "ثلاثة مسارات، ورؤية واحدة.",
+        vision: "تحويل المعرفة والتقنية إلى قيمة عملية.",
+        open: "عرض المسار"
+      },
+      services: {
+        kicker: "المسار الثاني",
+        lead: "الخدمات الرقمية والأتمتة والعمل الحر. الحالة: قيد التجهيز، دون ادعاء توفر خدمات مدفوعة أو تراخيص غير مؤكدة."
+      },
+      products: {
+        kicker: "المسار الثالث",
+        lead: "التطبيقات والأنظمة والمنتجات البرمجية الشخصية ضمن محفظة قيد التطوير والتحسين.",
         visit: "زيارة المشروع"
       },
       gallery: {
-        kicker: "المعرض",
-        title: "معرض التطبيقات والمواقع",
-        lead: "",
-        visit: "فتح العمل"
+        title: "معرض الأعمال",
+        lead: "اضغط على الصورة لتكبير المعاينة. لا تتوفر مصنفات Excel للتنزيل من هذا الموقع.",
+        notice: "نموذج تجريبي باستخدام بيانات اصطناعية لأغراض عرض القدرات الفنية، وليس بيانات عميل أو جهة عمل.",
+        zoom: "تكبير المعاينة",
+        close: "إغلاق"
       },
       venture: {
         kicker: "مشروع تجاري",
@@ -575,7 +713,7 @@ window.AHK_CONTENT = {
         location: "الموقع"
       },
       footer: {
-        note: "موقع شخصي مستقل بالهوية AHK، ولا يمثل شركة ناتكو الاستهلاكية أو مجموعة هائل سعيد أنعم تمثيلاً رسمياً. TECHLINE YEMEN مشروع تجاري قيد التأسيس وعلامته مستقلة.",
+        note: "موقع شخصي مستقل بالهوية AHK، ولا يمثل شركة ناتكو الاستهلاكية أو مجموعة هائل سعيد أنعم تمثيلاً رسمياً. TECHLINE YEMEN مشروع تجاري قيد التأسيس وعلامته مستقلة. AHK Digital Marketing Center مبادرة تشغيلية داخلية تدعم المسارات الثلاثة.",
         rights: "جميع الحقوق محفوظة.",
         top: "العودة إلى الأعلى",
         social: "الحسابات الاجتماعية"
@@ -591,12 +729,11 @@ window.AHK_CONTENT = {
         label: "Site sections",
         home: "Home",
         about: "About",
-        experience: "Expertise",
+        ecosystem: "Ecosystem",
+        services: "Services",
+        products: "Products",
+        store: "Store",
         career: "Career",
-        projects: "Projects",
-        gallery: "Gallery",
-        techline: "TECHLINE",
-        writing: "Writing",
         contact: "Contact"
       },
       menuOpen: "Open menu",
@@ -606,7 +743,7 @@ window.AHK_CONTENT = {
       themeToLight: "Switch to light mode",
       external: "Opens in a new tab",
       hero: { kicker: "AHK" },
-      cta: { career: "Professional path", projects: "Projects", contact: "Contact", cv: "Curriculum vitae" },
+      cta: { career: "Professional path", ecosystem: "Ecosystem", contact: "Contact", cv: "Curriculum vitae" },
       about: { kicker: "Profile", title: "Professional profile" },
       experience: {
         kicker: "Expertise",
@@ -630,17 +767,27 @@ window.AHK_CONTENT = {
         languages: "Languages"
       },
       cv: { title: "Curriculum vitae" },
-      projects: {
-        kicker: "Projects",
-        title: "Personal and commercial work",
-        lead: "Personal projects, and commercial work that is being built or is under establishment. Trade and import are an area of exploration, not a registered business.",
+      ecosystem: {
+        kicker: "Ecosystem",
+        headline: "Three tracks. One vision.",
+        vision: "Turning knowledge and technology into practical value.",
+        open: "View track"
+      },
+      services: {
+        kicker: "Second track",
+        lead: "Digital services, automation and freelance work. Status: in preparation, with no claim of paid services or unconfirmed licenses."
+      },
+      products: {
+        kicker: "Third track",
+        lead: "Personal applications, systems and software products within a portfolio under development and refinement.",
         visit: "Visit project"
       },
       gallery: {
-        kicker: "Gallery",
-        title: "Applications and websites",
-        lead: "",
-        visit: "Open work"
+        title: "Work gallery",
+        lead: "Select an image to enlarge the preview. Excel workbooks are not available for download from this site.",
+        notice: "An experimental model using synthetic data to demonstrate technical capabilities. It is not client or employer data.",
+        zoom: "Enlarge preview",
+        close: "Close"
       },
       venture: {
         kicker: "Commercial project",
@@ -661,7 +808,7 @@ window.AHK_CONTENT = {
         location: "Location"
       },
       footer: {
-        note: "An independent personal site under the AHK identity. It does not officially represent NATCO Consumables Company or Hayel Saeed Anam Group. TECHLINE YEMEN is a commercial project under establishment, with its own brand.",
+        note: "An independent personal site under the AHK identity. It does not officially represent NATCO Consumables Company or Hayel Saeed Anam Group. TECHLINE YEMEN is a commercial project under establishment, with its own brand. AHK Digital Marketing Center is an internal operating initiative that supports the three tracks.",
         rights: "All rights reserved.",
         top: "Back to top",
         social: "Social accounts"
