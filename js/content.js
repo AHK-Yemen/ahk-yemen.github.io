@@ -1,7 +1,9 @@
 /* AHK Personal Portfolio — ملف المحتوى
    عدّل هذا الملف للنصوص والمشاريع والمقالات والروابط.
    اترك الرابط فارغاً "" إذا لم يوجد رابط حقيقي.
-   المقالات: أضف عنصراً داخل articles مع title و body.
+   المقالات: أضف عنصراً داخل articles.
+   title و summary و topic للعرض. النص إما sections
+   (heading و paragraphs و points) أو body كمصفوفة فقرات.
 */
 "use strict";
 
@@ -11,6 +13,7 @@ window.AHK_CONTENT = {
     name: { ar: "عبدالناصر حسين حميد الخراشي", en: "Abdulnaser Hussein Hameed Alkhorashi" },
     identity: { ar: "عبدالناصر الخراشي", en: "Abdulnaser Al Kharashi" },
     shortName: { ar: "الخراشي", en: "Alkhorashi" },
+    signature: "Abdulnaser Al Kharashi",
     title: { ar: "مدير الشؤون الإدارية", en: "Administrative Affairs Manager" },
     headline: {
       ar: "خبرة إدارية ومالية وتقنية برؤية تجمع القيادة والابتكار والتحول الرقمي.",
@@ -184,16 +187,16 @@ window.AHK_CONTENT = {
       label: { ar: "التجارة وريادة الأعمال", en: "Trade and entrepreneurship" },
       kind: { ar: "قيد الاستكشاف", en: "Under exploration" },
       note: {
-        ar: "اهتمام واستكشاف، لا منشأة مسجلة ولا نشاط تجاري قائم. TECHLINE YEMEN وحده مشروع مذكور، وهو قيد التأسيس.",
-        en: "An interest under exploration, not a registered establishment or a confirmed operating business. TECHLINE YEMEN is the only named project, and it is under establishment."
+        ar: "اهتمام قيد الاستكشاف. لا يُعرض نشاط قائم، ولا تُقدَّم هذه المجالات كعروض تجارية.",
+        en: "An interest under exploration. No operating activity is presented, and these areas are not offered as commercial services."
       },
       items: [
         { title: { ar: "التجارة والاستيراد", en: "Trade and import" } },
         { title: { ar: "التجارة الإلكترونية", en: "E-commerce" } },
         { title: { ar: "دراسة المنتجات والأسواق", en: "Product and market study" } },
-        { title: { ar: "تطوير المشاريع التجارية", en: "Development of commercial projects" } },
+        { title: { ar: "صياغة الأفكار ودراستها", en: "Shaping and studying ideas" } },
         { title: { ar: "استكشاف الفرص الرقمية", en: "Exploring digital opportunities" } },
-        { title: { ar: "مشروع TECHLINE YEMEN", en: "TECHLINE YEMEN project" } }
+        { title: { ar: "TECHLINE YEMEN", en: "TECHLINE YEMEN" } }
       ]
     }
   ],
@@ -431,8 +434,8 @@ window.AHK_CONTENT = {
       en: "Turning knowledge and technology into practical value."
     },
     marketingNote: {
-      ar: "AHK Digital Marketing Center مبادرة تشغيلية داخلية تدعم المسارات الثلاثة عبر تطوير المحتوى والحضور الرقمي، وليست مساراً تجارياً رابعاً.",
-      en: "AHK Digital Marketing Center is an internal operating initiative that supports the three tracks through content and digital presence. It is not a fourth commercial track."
+      ar: "AHK Digital Marketing Center مبادرة داخلية لتطوير المحتوى والحضور المعرفي للمسارات الثلاثة، وليست عرضاً تجارياً.",
+      en: "AHK Digital Marketing Center is an internal initiative for the content and knowledge presence of the three tracks. It is not a commercial offer."
     },
     tracks: [
       {
@@ -440,8 +443,8 @@ window.AHK_CONTENT = {
         icon: "store",
         title: { ar: "TECHLINE YEMEN", en: "TECHLINE YEMEN" },
         summary: {
-          ar: "التجارة الإلكترونية والمنتجات التقنية. لا توجد منتجات متاحة للبيع حالياً.",
-          en: "E-commerce and technology products. No products are currently available for sale."
+          ar: "استكشاف المنتجات التقنية. لا توجد منتجات معروضة للبيع.",
+          en: "An exploration of technology products. Nothing is offered for sale."
         },
         status: { ar: "قيد التأسيس", en: "Under establishment" },
         href: "#techline"
@@ -451,8 +454,8 @@ window.AHK_CONTENT = {
         icon: "services",
         title: { ar: "AHK Digital Services", en: "AHK Digital Services" },
         summary: {
-          ar: "الخدمات الرقمية والأتمتة والعمل الحر. قيد التجهيز دون ادعاء توفر خدمات مدفوعة.",
-          en: "Digital services, automation and freelance work. In preparation, with no claim of paid services being available."
+          ar: "اهتمام بالأتمتة والتقارير والحلول الرقمية. قيد التجهيز، من دون عرض خدمات مدفوعة.",
+          en: "An interest in automation, reports, and digital solutions. In preparation, with no paid services offered."
         },
         status: { ar: "قيد التجهيز", en: "In preparation" },
         href: "#digital-services"
@@ -462,8 +465,8 @@ window.AHK_CONTENT = {
         icon: "products",
         title: { ar: "AHK Digital Products", en: "AHK Digital Products" },
         summary: {
-          ar: "التطبيقات والأنظمة والمنتجات البرمجية الشخصية.",
-          en: "Personal applications, systems and software products."
+          ar: "تطبيقات وأنظمة برمجية قيد التطوير والتحسين.",
+          en: "Applications and software systems under development and refinement."
         },
         status: { ar: "محفظة قيد التطوير", en: "Portfolio in development" },
         href: "#digital-products"
@@ -473,10 +476,10 @@ window.AHK_CONTENT = {
 
   services: {
     areas: [
-      { ar: "تطوير أنظمة Excel", en: "Excel systems development" },
-      { ar: "تحليل البيانات ولوحات المؤشرات", en: "Data analysis and dashboards" },
-      { ar: "أتمتة الأعمال الإدارية", en: "Administrative business automation" },
-      { ar: "تطوير الحلول الرقمية المدعومة بالذكاء الاصطناعي", en: "AI-assisted digital solutions" }
+      { ar: "تقارير Excel ودعم القرار", en: "Excel reports and decision support" },
+      { ar: "قراءة البيانات ومؤشراتها", en: "Reading data and its indicators" },
+      { ar: "القوالب وأتمتة الإجراءات", en: "Templates and procedure automation" },
+      { ar: "استخدام الذكاء الاصطناعي بمراجعة بشرية", en: "AI use with human review" }
     ]
   },
 
@@ -538,8 +541,8 @@ window.AHK_CONTENT = {
     {
       title: { ar: "AHK Personal Portfolio", en: "AHK Personal Portfolio" },
       summary: {
-        ar: "الموقع الشخصي والمهني الذي يعرض الهوية والخبرات والمسيرة المهنية ومسارات المنظومة.",
-        en: "The personal professional website presenting identity, experience, the career path and the ecosystem tracks."
+        ar: "الموقع المهني الذي يعرض الهوية والخبرات والمسيرة والملاحظات المعرفية.",
+        en: "The professional site presenting identity, experience, the career path, and knowledge notes."
       },
       status: { ar: "منشور", en: "Published" },
       url: "https://ahk-yemen.github.io/"
@@ -547,8 +550,8 @@ window.AHK_CONTENT = {
     {
       title: { ar: "AHK AI Subscription Manager", en: "AHK AI Subscription Manager" },
       summary: {
-        ar: "تطبيق شخصي لإدارة اشتراكات الذكاء الاصطناعي ومتابعة التكاليف والتجديدات. ضمن محفظة المشاريع الشخصية قيد التطوير والتحسين.",
-        en: "A personal application for managing AI subscriptions and following costs and renewals. Part of the personal project portfolio under development and refinement."
+        ar: "تطبيق لمتابعة اشتراكات الذكاء الاصطناعي والتكاليف والتجديدات. قيد التطوير والتحسين، وغير متاح للاستخدام العام.",
+        en: "An application for following AI subscriptions, costs, and renewals. Under development and refinement, and not available for public use."
       },
       status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
       url: ""
@@ -556,8 +559,8 @@ window.AHK_CONTENT = {
     {
       title: { ar: "AHK AI Command Center", en: "AHK AI Command Center" },
       summary: {
-        ar: "مشروع شخصي ضمن محفظة المنتجات البرمجية قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
-        en: "A personal project within the software-product portfolio under development and refinement. Its detailed status has not yet been confirmed."
+        ar: "مسار برمجي قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
+        en: "A software track under development and refinement. Its detailed status has not yet been confirmed."
       },
       status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
       url: ""
@@ -565,8 +568,8 @@ window.AHK_CONTENT = {
     {
       title: { ar: "AHK LaunchBench", en: "AHK LaunchBench" },
       summary: {
-        ar: "مشروع شخصي ضمن محفظة المنتجات البرمجية قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
-        en: "A personal project within the software-product portfolio under development and refinement. Its detailed status has not yet been confirmed."
+        ar: "مسار برمجي قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
+        en: "A software track under development and refinement. Its detailed status has not yet been confirmed."
       },
       status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
       url: ""
@@ -581,25 +584,25 @@ window.AHK_CONTENT = {
       en: "Smart Products • Smart Living"
     },
     summary: {
-        ar: "مشروع تجاري شخصي قيد التأسيس، يستهدف تقديم المنتجات التقنية والإكسسوارات والمنتجات المنزلية والعملية المبتكرة.",
-        en: "A personal commercial project under establishment, aimed at offering technology products, accessories, and innovative household and practical products."
+        ar: "مسار قيد التأسيس لاستكشاف المنتجات التقنية والإكسسوارات والمنتجات المنزلية العملية. لا تُعرض منتجات للبيع من هذا الموقع.",
+        en: "A track under establishment for exploring technology products, accessories, and practical household products. Nothing is offered for sale from this site."
     },
     notes: {
       ar: [
-        "أُعدت دراسة أولية للمنتجات، وأُنشئت الهوية البصرية والصفحة التجارية على Facebook، ونُشر المنشور الافتتاحي.",
-        "المنتجات غير معروضة للبيع عبر هذا الموقع، ولا تُذكر هنا أسعار أو بيانات مبيعات.",
-        "الهوية التجارية للمشروع مستقلة عن الهوية المهنية في هذا الموقع."
+        "أُعدت دراسة أولية، وأُنشئت الهوية البصرية وصفحة التعريف على Facebook، ونُشر المنشور الافتتاحي.",
+        "لا تُعرض منتجات للبيع عبر هذا الموقع، ولا تُذكر أسعار أو بيانات مبيعات.",
+        "الهوية البصرية لهذا المسار مستقلة عن الهوية المهنية في هذا الموقع."
       ],
       en: [
-        "A preliminary product study has been prepared, the visual identity and the Facebook commercial page have been created, and the opening post has been published.",
-        "Products are not offered for sale through this website, and no prices or sales figures are stated here.",
-        "The project's commercial identity is separate from the professional identity on this site."
+        "A preliminary study has been prepared, the visual identity and the Facebook page have been created, and the opening post has been published.",
+        "Nothing is offered for sale through this website, and no prices or sales figures are stated.",
+        "The visual identity of this track is separate from the professional identity on this site."
       ]
     },
     logo: "assets/images/opt/techline-logo.png",
     cover: "assets/images/opt/techline-cover.jpg",
     coverAlt: {
-      ar: "الغلاف التعريفي لمشروع TECHLINE YEMEN",
+      ar: "الغلاف التعريفي لـ TECHLINE YEMEN",
       en: "Introductory cover for TECHLINE YEMEN"
     },
     url: "https://www.facebook.com/TechlineYemen/"
@@ -607,17 +610,364 @@ window.AHK_CONTENT = {
 
   articles: [
     {
+      id: "excel-decision-reports",
+      topic: { ar: "التقارير ودعم القرار", en: "Reports and decisions" },
       title: {
-        ar: "من امتلاك أدوات الذكاء الاصطناعي إلى صناعة القيمة",
-        en: "From owning AI tools to creating value"
+        ar: "تصميم تقارير Excel حول القرار وليس البيانات",
+        en: "Design Excel reports around the decision, not the data"
+      },
+      reading: { ar: "قراءة في حدود 7 دقائق", en: "About 7 minutes" },
+      summary: {
+        ar: "التقرير المفيد يجيب عن قرار محدد. البيانات تبقى مادة العمل، والصفحة الأولى تُبنى حول السؤال والحد والاستثناء.",
+        en: "A useful report answers a defined decision. Data remains the working material, and the first page is built around the question, the limit, and the exception."
       },
       date: "",
-      body: {
+      sections: {
         ar: [
-          "لا تكمن قيمة الذكاء الاصطناعي في عدد الأدوات التي نستخدمها، بل في قدرتنا على تحويلها إلى نتائج عملية. تبدأ الاستفادة الحقيقية بتحديد المشكلة، واختيار الأداة المناسبة، ثم تنفيذ الحل وقياس أثره. وأسعى من خلال مشاريعي الشخصية والمهنية إلى توظيف هذه التقنيات في تطوير الأعمال والأتمتة وبناء التطبيقات واستكشاف الفرص الرقمية."
+          {
+            heading: "التقرير أداة قرار",
+            paragraphs: [
+              "كثير من ملفات Excel تكبر لأن كل حقل متاح وُضع في الصفحة نفسها. القارئ عندها يبحث عن السؤال الذي كان يفترض أن يجيب عنه التقرير.",
+              "البيانات مادة لازمة، لكنها ليست المنتج. المنتج صفحة تساعد شخصاً مسؤولاً على أن يواصل، أو يتوقف، أو يراجع، أو يعيد التوزيع."
+            ]
+          },
+          {
+            heading: "ابدأ من القرار لا من الأعمدة",
+            paragraphs: [
+              "قبل إنشاء جدول محوري أو رسم، تُكتب جملة واحدة: ما القرار الذي ستُراجع به هذه الصفحة، وفي أي مدة.",
+              "إذا احتاج الأمر إلى قرارين مختلفين، فالأوضح صفحتان أو عرضان، لا ورقة واحدة مزدحمة تحاول أن تخدم كل الأسئلة معاً."
+            ],
+            points: [
+              "قرار متابعة: هل البند ضمن الحد المتوقع؟",
+              "قرار استثناء: أي البنود خرجت عن القاعدة وتحتاج مراجعة بشرية؟",
+              "قرار تجهيز: ما الذي ينقص قبل الإغلاق أو قبل الطلب التالي؟"
+            ]
+          },
+          {
+            heading: "ماذا يبقى في الصفحة الأولى",
+            paragraphs: [
+              "الصفحة الأولى تُقرأ في وقت قصير. يُبقى فيها ما يغيّر الاختيار، لا قائمة الحركات كاملة."
+            ],
+            points: [
+              "جملة القرار، والفترة، ووحدة القياس",
+              "مقارنة ظاهرة: الفعلي مقابل الحد، أو الفترة الحالية مقابل الفترة السابقة",
+              "عدد قليل من الاستثناءات، مع سبب ظهور كل منها",
+              "سطر يوضح ما الذي لا يقوله الرقم"
+            ]
+          },
+          {
+            heading: "ما يُنقل إلى الخلف",
+            paragraphs: [
+              "الجداول التفصيلية والقوائم الخام وقواعد البحث تبقى في أوراق لاحقة لمن يحتاج التتبع. الصفحة الأولى تحيل إليها ولا تتسع لها.",
+              "يُعرَّف صف البيانات بجملة واضحة: الصف يمثل فاتورة، أو أصلاً، أو طلباً، أو يوماً. اختلاط هذه المستويات في جدول واحد يصنع مجموعاً يبدو دقيقاً وهو غير صالح للقرار.",
+              "الأمثلة هنا توضيح لطريقة البناء. ليست أرقاماً تشغيلية، ولا تُنسخ من بيئة عمل."
+            ]
+          },
+          {
+            heading: "شكل يساعد على القراءة",
+            points: [
+              "عنوان يصف القرار، لا اسم ملف داخلي",
+              "فترات ووحدات ثابتة، وتسمية ظاهرة بجانب كل رقم",
+              "تمييز الاستثناء بقاعدة مكتوبة، لا بلون غير مفسّر",
+              "رسم واحد فقط إذا أظهر المقارنة أسرع من الجدول",
+              "هوامش وتباعد يكفيان لقراءة الصفحة الأولى على شاشة الهاتف"
+            ]
+          },
+          {
+            heading: "اختبار قبل المشاركة",
+            paragraphs: [
+              "يُراجع التقرير بأسئلة عملية، من دون افتراض أن القارئ يعرف مصدر كل عمود."
+            ],
+            points: [
+              "هل يستطيع القارئ أن يذكر موضع الانتباه من دون شرح شفهي؟",
+              "هل حذف الرسم يغيّر القرار؟ إن لم يغيّره فالرسم اختياري",
+              "هل الفترة والوحدة وتعريف الاستثناء ظاهرة في الصفحة نفسها؟",
+              "هل يمكن تتبع الرقم إلى مستوى معروف من دون وضع بيانات تشغيلية خاصة داخل ملف العرض؟"
+            ]
+          },
+          {
+            heading: "خلاصة",
+            paragraphs: [
+              "تقرير Excel المفيد قصير عند موضع القرار، ومرتب عند الحاجة إلى المراجعة. تُصمَّم الصفحة الأولى للاختيار، وتبقى البيانات خلفها بمستوى واحد واضح."
+            ]
+          }
         ],
         en: [
-          "The value of artificial intelligence does not lie in how many tools we use, but in our ability to turn them into practical results. Real benefit starts by defining the problem, choosing the right tool, then carrying out the solution and measuring its effect. Through my personal and professional projects, I seek to use these technologies in business development, automation, building applications, and exploring digital opportunities."
+          {
+            heading: "A report is a decision tool",
+            paragraphs: [
+              "Many Excel files grow because every available field is placed on the same page. The reader then has to search for the question the report was meant to answer.",
+              "Data is necessary material. It is not the product. The product is a page that helps a responsible person continue, stop, review, or reallocate."
+            ]
+          },
+          {
+            heading: "Start from the decision, not the columns",
+            paragraphs: [
+              "Before a pivot table or a chart, write one sentence: which decision this page will be used to review, and over which period.",
+              "If two different decisions are required, two pages or two views are clearer than one crowded sheet trying to serve every question."
+            ],
+            points: [
+              "A monitoring decision: is the item within the expected limit?",
+              "An exception decision: which items broke the rule and need a person to review them?",
+              "A preparation decision: what is missing before closing, or before the next order?"
+            ]
+          },
+          {
+            heading: "What stays on the first page",
+            paragraphs: [
+              "The first page is read in a short time. Keep what changes the choice, not the full list of transactions."
+            ],
+            points: [
+              "The decision sentence, the period, and the unit of measure",
+              "A visible comparison: actual against the limit, or the current period against the previous one",
+              "A small number of exceptions, each with the reason it appears",
+              "One line on what the figure does not say"
+            ]
+          },
+          {
+            heading: "What moves behind the first page",
+            paragraphs: [
+              "Detail tables, raw lists, and lookup rules stay on later sheets for anyone who needs to trace a figure. The first page points to them. It does not try to hold them.",
+              "Define the row in one plain sentence: a row is an invoice, an asset, a request, or a day. Mixing those levels in one table creates a total that looks precise and is unfit for the decision.",
+              "The examples here illustrate a way of building a page. They are not operating figures, and they are not copied from a workplace."
+            ]
+          },
+          {
+            heading: "A form that is easier to read",
+            points: [
+              "A title that names the decision, not an internal file name",
+              "Stable periods and units, with a label next to every figure",
+              "Exceptions marked by a written rule, not by an unexplained color",
+              "One chart only when it shows the comparison faster than the table",
+              "Margins and spacing that still let the first page be read on a phone"
+            ]
+          },
+          {
+            heading: "A check before sharing",
+            paragraphs: [
+              "Review the report with practical questions. Do not assume the reader knows the source of every column."
+            ],
+            points: [
+              "Can the reader name the point of attention without a spoken explanation?",
+              "Does removing the chart change the decision? If it does not, the chart is optional",
+              "Are the period, the unit, and the definition of an exception visible on the same page?",
+              "Can the figure be traced to a known level without placing private operating data in the presentation file?"
+            ]
+          },
+          {
+            heading: "In short",
+            paragraphs: [
+              "A useful Excel report is short at the point of decision and orderly when someone needs to review it. Design the first page for the choice, and keep the data behind it at one clear level."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: "templates-and-automation",
+      topic: { ar: "الإجراءات والأتمتة", en: "Procedures and automation" },
+      title: {
+        ar: "تحويل المهام المتكررة إلى قوالب وأتمتة",
+        en: "Turn repeated tasks into templates and automation"
+      },
+      reading: { ar: "قراءة في حدود 7 دقائق", en: "About 7 minutes" },
+      summary: {
+        ar: "الأتمتة تثبّت إجراءً واضحاً. القالب يسبق الأداة، والحكم البشري يبقى حيث لا تكفي القاعدة المكتوبة.",
+        en: "Automation fixes a clear procedure. The template comes before the tool, and human judgment stays where a written rule is not enough."
+      },
+      date: "",
+      sections: {
+        ar: [
+          {
+            heading: "التكرار إشارة إلى إجراء غير مثبّت",
+            paragraphs: [
+              "إعادة تسمية الملف كل شهر، ونسخ الفحص نفسه، وإعادة كتابة الرسالة نفسها، علامات على أن الخطوات تعيش في الذاكرة لا في إجراء.",
+              "قبل اختيار أي أداة، تُسمّى المهمة: ما الذي يطلقها، وما المدخل، وما المخرج، وأي حالة تبقى بيد شخص."
+            ]
+          },
+          {
+            heading: "القالب قبل الأتمتة",
+            paragraphs: [
+              "القالب يثبت الشكل: العنوان، والوحدة، وقائمة الفحص، وموضع القرار، واسم الملف. الأتمتة بعد ذلك تعيد إجراءً استقر، ولا تخترع معنى المهمة.",
+              "أتمتة مهمة غامضة تكرر الالتباس بسرعة أكبر. الأداة لا تعوّض جملة لم تُكتب بعد."
+            ]
+          },
+          {
+            heading: "ماذا يُثبَّت داخل القالب",
+            points: [
+              "غرض الملف في سطر واحد",
+              "المدخلات المطلوبة ومستوى الصف: فاتورة، أو أصل، أو طلب، أو يوم",
+              "موضع للاستثناء حين لا تنطبق القاعدة",
+              "مخرج يستطيع الشخص التالي استخدامه من دون إعادة بناء الملف",
+              "خانة لملاحظة التغيير، من دون حفظ سجلات تشغيلية خاصة داخل القالب الفارغ"
+            ]
+          },
+          {
+            heading: "أين تبدأ الأتمتة بأمان",
+            paragraphs: [
+              "البداية المناسبة خطوة متكررة، قاعدتها ظاهرة، ويمكن التراجع عن نتيجتها."
+            ],
+            points: [
+              "تسمية الملفات بتاريخ ونوع واضحين",
+              "نسخ ورقة نظيفة من القالب المعتمد",
+              "تنسيق جدول قياسي والتحقق من الحقول الإلزامية",
+              "تذكير بموعد مراجعة، لا اتخاذ القرار نيابة عن المراجع"
+            ],
+            closing: [
+              "خطوات التقدير تبقى يدوية: الاعتماد، والمبلغ غير المعتاد، والدليل الناقص، والحالة التي لا تغطيها القاعدة المكتوبة.",
+              "إذا احتاج الفريق أن يثق بالنتيجة، فالقاعدة الظاهرة أولى من إجراء مخفي لا يستطيع أحد شرحه."
+            ]
+          },
+          {
+            heading: "حوكمة خفيفة",
+            points: [
+              "قالب حالي واحد، والنسخ الأقدم تُحفظ باسم يتضمن التاريخ",
+              "لا تُوضع مستخرجات تشغيلية حية داخل قالب فارغ مشترك",
+              "الاختبار على نسخة وعلى عينة صغيرة قبل تعميم القاعدة",
+              "إذا لم تُشرح القاعدة بجملة واحدة، فهي ليست جاهزة للتكرار"
+            ]
+          },
+          {
+            heading: "مقياس الفائدة",
+            paragraphs: [
+              "الفائدة تُرى في نقص إعادة العمل، ونقص الحقول الناقصة، وقصر المسافة بين المدخل وصفحة القرار.",
+              "عدد الأدوات أو وحدات الماكرو ليس مقياساً. الأتمتة المفيدة تُبقي الحكم حيث يلزم، وتزيل النسخ اليدوي حيث القاعدة ثابتة."
+            ]
+          }
+        ],
+        en: [
+          {
+            heading: "Repetition is a sign of an unfixed procedure",
+            paragraphs: [
+              "Renaming the file every month, copying the same check, and rewriting the same message are signs that the steps live in memory rather than in a procedure.",
+              "Before choosing a tool, name the task: what triggers it, what the input is, what the output is, and which case still belongs to a person."
+            ]
+          },
+          {
+            heading: "The template comes before automation",
+            paragraphs: [
+              "A template fixes the form: the title, the unit, the checklist, the place of the decision, and the file name. Automation then repeats a procedure that has settled. It does not invent the meaning of the task.",
+              "Automating a vague task repeats the confusion faster. A tool does not replace a sentence that has not been written."
+            ]
+          },
+          {
+            heading: "What the template should fix",
+            points: [
+              "The purpose of the file in one line",
+              "The required inputs and the level of a row: an invoice, an asset, a request, or a day",
+              "A place for the exception when the rule does not apply",
+              "An output the next person can use without rebuilding the file",
+              "A place for a change note, without storing private operating records inside the blank template"
+            ]
+          },
+          {
+            heading: "Where automation can start safely",
+            paragraphs: [
+              "A sound starting step is repeated, its rule is visible, and its result can be undone."
+            ],
+            points: [
+              "File names with a clear date and type",
+              "A clean sheet copied from the current template",
+              "A standard table layout and a check for required fields",
+              "A reminder of a review date, not a decision made in place of the reviewer"
+            ],
+            closing: [
+              "Judgment stays manual: approval, an unusual amount, incomplete evidence, and any case the written rule does not cover.",
+              "When people need to trust the result, a visible rule comes before a hidden procedure that nobody can explain."
+            ]
+          },
+          {
+            heading: "Light control",
+            points: [
+              "One current template, with older copies kept under a name that includes the date",
+              "No live operating extracts inside a shared blank template",
+              "A test on a copy and on a small sample before the rule is reused widely",
+              "If the rule cannot be explained in one sentence, it is not ready to be repeated"
+            ]
+          },
+          {
+            heading: "How to judge the benefit",
+            paragraphs: [
+              "The benefit shows up as less rework, fewer missing fields, and a shorter path from the input to the decision page.",
+              "The number of tools or macros is not the measure. Useful automation keeps judgment where it is needed and removes manual copying where the rule is stable."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: "ai-tools-and-value",
+      topic: { ar: "المعرفة التقنية", en: "Technical knowledge" },
+      title: {
+        ar: "من استخدام أدوات الذكاء الاصطناعي إلى نتيجة يمكن مراجعتها",
+        en: "From using AI tools to a result that can be reviewed"
+      },
+      reading: { ar: "قراءة في حدود 4 دقائق", en: "About 4 minutes" },
+      summary: {
+        ar: "قيمة الأداة تظهر في مسألة محددة وناتج يمكن فحصه، لا في عدد الأدوات ولا في سرعة الكتابة وحدها.",
+        en: "The value of a tool shows up in a defined question and a result that can be checked, not in the number of tools or in speed of writing alone."
+      },
+      date: "",
+      sections: {
+        ar: [
+          {
+            heading: "الأداة ليست النتيجة",
+            paragraphs: [
+              "كثرة الأدوات لا تعني أن العمل أصبح أوضح. القيمة تظهر حين تُعرَّف المسألة، وتُختار وسيلة مناسبة، ثم يُراجع الناتج قبل استخدامه."
+            ]
+          },
+          {
+            heading: "مسار قصير للمراجعة",
+            points: [
+              "صياغة المسألة في جملة، مع تحديد ما الذي يُعدّ ناتجاً مقبولاً",
+              "حصر المدخلات المسموح باستخدامها، وإبعاد البيانات الخاصة والحساسة عن التجارب العامة",
+              "مراجعة الناتج: هل أجاب عن المسألة، وهل فيه ادعاء بلا سند",
+              "الإبقاء على الخطوة البشرية في التحرير والاعتماد والحكم"
+            ]
+          },
+          {
+            heading: "أين يفيد وأين يتوقف",
+            paragraphs: [
+              "الصياغة، وتلخيص مادة معدة للقراءة، واقتراح هيكل قائمة فحص، ومراجعة اتساق نص، مجالات مناسبة للتجربة.",
+              "القرار المهني، والرقم الذي لا يملك مصدراً، والإجراء الذي لا يمكن شرحه، تبقى خارج التشغيل التلقائي."
+            ]
+          },
+          {
+            heading: "خلاصة",
+            paragraphs: [
+              "الاستخدام الرصين يبدأ من المسألة لا من الأداة، وينتهي بأثر يمكن شرحه. ما لا يمكن مراجعته لا يُعتمد لمجرد أنه كُتب بسرعة."
+            ]
+          }
+        ],
+        en: [
+          {
+            heading: "The tool is not the result",
+            paragraphs: [
+              "A larger set of tools does not mean the work has become clearer. Value appears when the question is defined, a suitable means is chosen, and the output is reviewed before it is used."
+            ]
+          },
+          {
+            heading: "A short path of review",
+            points: [
+              "State the question in one sentence, including what counts as an acceptable result",
+              "Limit the inputs that may be used, and keep private or sensitive data out of general trials",
+              "Review the output: did it answer the question, and does it contain a claim without support",
+              "Keep a human step for editing, acceptance, and judgment"
+            ]
+          },
+          {
+            heading: "Where it helps and where it stops",
+            paragraphs: [
+              "Drafting, summarizing material already prepared for reading, suggesting the structure of a checklist, and checking whether a text is consistent are suitable places to experiment.",
+              "A professional decision, a figure with no source, and a procedure that cannot be explained stay outside automatic execution."
+            ]
+          },
+          {
+            heading: "In short",
+            paragraphs: [
+              "Careful use starts from the question, not from the tool, and ends with an effect that can be explained. What cannot be reviewed is not adopted merely because it was written quickly."
+            ]
+          }
         ]
       }
     }
@@ -637,7 +987,8 @@ window.AHK_CONTENT = {
         ecosystem: "المنظومة",
         services: "الخدمات",
         products: "المنتجات",
-        store: "المتجر",
+        store: "TECHLINE",
+        writing: "المعرفة",
         career: "المسيرة",
         contact: "التواصل"
       },
@@ -653,7 +1004,7 @@ window.AHK_CONTENT = {
       experience: {
         kicker: "الخبرات",
         title: "مجالات الخبرة والكفاءات",
-        lead: "الخبرات المهنية مفصولة عن الاهتمامات قيد التطوير وعن المجالات التجارية التي ما تزال قيد الاستكشاف."
+        lead: "الخبرات المهنية مفصولة عن الاهتمامات قيد التطوير وعن مجالات الاستكشاف."
       },
       career: {
         kicker: "المسيرة",
@@ -663,7 +1014,7 @@ window.AHK_CONTENT = {
       highlights: {
         kicker: "خبرات سابقة",
         title: "أبرز المشاريع والخبرات المهنية السابقة",
-        lead: "خبرات مهنية سابقة، وليست منتجات شخصية أو ملكية تجارية. دون بيانات مؤسسية أو صور داخلية أو روابط أنظمة."
+        lead: "خبرات مهنية سابقة موصوفة بصورة عامة. دون بيانات مؤسسية أو صور داخلية أو روابط أنظمة."
       },
       education: {
         kicker: "التعليم",
@@ -680,28 +1031,30 @@ window.AHK_CONTENT = {
       },
       services: {
         kicker: "المسار الثاني",
-        lead: "الخدمات الرقمية والأتمتة والعمل الحر. الحالة: قيد التجهيز، دون ادعاء توفر خدمات مدفوعة أو تراخيص غير مؤكدة."
+        lead: "مجالات اهتمام مهني قيد التجهيز: التقارير، والأتمتة، والحلول الرقمية. لا تُقدَّم كخدمات مدفوعة، ولا تُذكر تراخيص غير مؤكدة."
       },
       products: {
         kicker: "المسار الثالث",
-        lead: "التطبيقات والأنظمة والمنتجات البرمجية الشخصية ضمن محفظة قيد التطوير والتحسين.",
-        visit: "زيارة المشروع"
+        lead: "تطبيقات وأنظمة برمجية قيد التطوير والتحسين.",
+        visit: "عرض الصفحة"
       },
       gallery: {
-        title: "معرض الأعمال",
+        title: "نماذج Excel تجريبية",
         lead: "اضغط على الصورة لتكبير المعاينة. لا تتوفر مصنفات Excel للتنزيل من هذا الموقع.",
         notice: "نموذج تجريبي باستخدام بيانات اصطناعية لأغراض عرض القدرات الفنية، وليس بيانات عميل أو جهة عمل.",
         zoom: "تكبير المعاينة",
         close: "إغلاق"
       },
       venture: {
-        kicker: "مشروع تجاري",
+        kicker: "قيد التأسيس",
         visit: "زيارة الصفحة"
       },
       writing: {
-        kicker: "المحتوى",
-        title: "المقالات والمحتوى",
-        lead: "ملاحظات قصيرة حول الإدارة والتقنية."
+        kicker: "المعرفة",
+        title: "مقالات وملاحظات معرفية",
+        lead: "قراءة مهنية بالعربية والإنجليزية حول القرار والتقارير والأتمتة. الملاحظات للمعرفة، وليست عروضاً تجارية.",
+        read: "اقرأ المقال",
+        hide: "إخفاء النص"
       },
       contact: {
         kicker: "التواصل",
@@ -713,7 +1066,7 @@ window.AHK_CONTENT = {
         location: "الموقع"
       },
       footer: {
-        note: "موقع شخصي مستقل بالهوية AHK، ولا يمثل شركة ناتكو الاستهلاكية أو مجموعة هائل سعيد أنعم تمثيلاً رسمياً. TECHLINE YEMEN مشروع تجاري قيد التأسيس وعلامته مستقلة. AHK Digital Marketing Center مبادرة تشغيلية داخلية تدعم المسارات الثلاثة.",
+        note: "موقع شخصي مستقل بالهوية AHK، ولا يمثل شركة ناتكو الاستهلاكية أو مجموعة هائل سعيد أنعم تمثيلاً رسمياً. TECHLINE YEMEN مسار قيد التأسيس وهويته البصرية مستقلة. AHK Digital Marketing Center مبادرة داخلية للمحتوى، وليست عرضاً تجارياً.",
         rights: "جميع الحقوق محفوظة.",
         top: "العودة إلى الأعلى",
         social: "الحسابات الاجتماعية"
@@ -732,7 +1085,8 @@ window.AHK_CONTENT = {
         ecosystem: "Ecosystem",
         services: "Services",
         products: "Products",
-        store: "Store",
+        store: "TECHLINE",
+        writing: "Knowledge",
         career: "Career",
         contact: "Contact"
       },
@@ -748,7 +1102,7 @@ window.AHK_CONTENT = {
       experience: {
         kicker: "Expertise",
         title: "Areas of experience and capability",
-        lead: "Professional experience is kept apart from interests under development and from commercial areas that are still being explored."
+        lead: "Professional experience is kept apart from interests under development and from areas still being explored."
       },
       career: {
         kicker: "Career",
@@ -758,7 +1112,7 @@ window.AHK_CONTENT = {
       highlights: {
         kicker: "Earlier work",
         title: "Selected earlier projects and professional experience",
-        lead: "Earlier professional experience, not personal products or commercial ownership. No institutional data, internal images, or system links."
+        lead: "Earlier professional experience, described in general terms. No institutional data, internal images, or system links."
       },
       education: {
         kicker: "Education",
@@ -775,28 +1129,30 @@ window.AHK_CONTENT = {
       },
       services: {
         kicker: "Second track",
-        lead: "Digital services, automation and freelance work. Status: in preparation, with no claim of paid services or unconfirmed licenses."
+        lead: "Professional interests in preparation: reports, automation, and digital solutions. They are not offered as paid services, and unconfirmed licenses are not stated."
       },
       products: {
         kicker: "Third track",
-        lead: "Personal applications, systems and software products within a portfolio under development and refinement.",
-        visit: "Visit project"
+        lead: "Applications and software systems under development and refinement.",
+        visit: "Open the page"
       },
       gallery: {
-        title: "Work gallery",
+        title: "Experimental Excel models",
         lead: "Select an image to enlarge the preview. Excel workbooks are not available for download from this site.",
         notice: "An experimental model using synthetic data to demonstrate technical capabilities. It is not client or employer data.",
         zoom: "Enlarge preview",
         close: "Close"
       },
       venture: {
-        kicker: "Commercial project",
+        kicker: "Under establishment",
         visit: "Visit the page"
       },
       writing: {
-        kicker: "Writing",
-        title: "Articles and writing",
-        lead: "Short notes on administration and technology."
+        kicker: "Knowledge",
+        title: "Knowledge articles and notes",
+        lead: "Professional reading in Arabic and English on decisions, reports, and automation. The notes are for knowledge. They are not commercial offers.",
+        read: "Read the article",
+        hide: "Hide the text"
       },
       contact: {
         kicker: "Contact",
@@ -808,7 +1164,7 @@ window.AHK_CONTENT = {
         location: "Location"
       },
       footer: {
-        note: "An independent personal site under the AHK identity. It does not officially represent NATCO Consumables Company or Hayel Saeed Anam Group. TECHLINE YEMEN is a commercial project under establishment, with its own brand. AHK Digital Marketing Center is an internal operating initiative that supports the three tracks.",
+        note: "An independent personal site under the AHK identity. It does not officially represent NATCO Consumables Company or Hayel Saeed Anam Group. TECHLINE YEMEN is a track under establishment, with its own visual identity. AHK Digital Marketing Center is an internal content initiative, not a commercial offer.",
         rights: "All rights reserved.",
         top: "Back to top",
         social: "Social accounts"

@@ -132,6 +132,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 .brand-text, .footer-brand span:last-child { display: grid; line-height: 1.15; }
+.brand { gap: 0.55rem; }
 
 .brand-mark {
   color: var(--gold);
@@ -139,7 +140,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: 1rem;
 }
 
-.brand-name, .footer-name { color: var(--muted); font-size: 0.82rem; }
+.brand-name, .footer-name {
+  color: var(--ink);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.footer-name { font-size: 1.05rem; }
 
 .crest {
   width: 68px;
@@ -534,7 +546,78 @@ h2 { font-size: clamp(1.55rem, 2.6vw, 2.1rem); }
 .venture .notes { margin: 0.75rem 0 0; padding-inline-start: 1.1rem; color: var(--muted); display: grid; gap: 0.35rem; }
 
 .stack { display: grid; gap: 0.8rem; }
+#writing-root { gap: 1rem; }
 .article-card p { color: var(--ink); }
+
+.article-card .kicker { margin-bottom: 0; font-size: 0.8rem; }
+
+.article-card h3 {
+  font-size: clamp(1.16rem, 2.2vw, 1.38rem);
+  line-height: 1.45;
+}
+
+.article-summary {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.article-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.15rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--gold-solid);
+  border-radius: 999px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.article-toggle[aria-expanded="true"] {
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.article-body {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 68ch;
+  padding-top: 0.9rem;
+}
+
+.article-body section { display: grid; gap: 0.55rem; }
+
+.article-body h4 {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--gold);
+}
+
+.article-card[dir="rtl"] .article-body p,
+.article-card[dir="rtl"] .article-body li {
+  font-size: 1.06rem;
+  line-height: 1.95;
+}
+
+.article-card[dir="ltr"] .article-body p,
+.article-card[dir="ltr"] .article-body li {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.article-body ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.article-body li::marker { color: var(--gold); }
 
 .contact-extra { display: grid; gap: 0.45rem; margin-bottom: 0.8rem; }
 .contact-extra a { color: var(--gold); }
@@ -738,7 +821,7 @@ body.lightbox-open { overflow: hidden; }
 
 #services-areas { margin: 0 0 0.35rem; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .header-inner {
     flex-wrap: wrap;
     row-gap: 0.45rem;
@@ -777,12 +860,28 @@ body.lightbox-open { overflow: hidden; }
 @media (max-width: 640px) {
   .wrap, .narrow { width: min(1180px, calc(100% - 1.25rem)); }
   .section { padding-block: 2.6rem; }
-  .brand-name { display: none; }
+  .brand { gap: 0.5rem; min-width: 0; }
+  .brand-text { min-width: 0; }
+  .brand-name { font-size: 0.78rem; letter-spacing: 0.02em; }
   .role { display: grid; gap: 0.1rem; }
   .role-sep { display: none; }
   .header-inner { gap: 0.45rem; }
   .nav-chip { padding-inline: 0.62rem; font-size: 0.8rem; }
+  .article-card { padding: 0.95rem 0.9rem 1rem; }
+  .article-toggle { width: 100%; }
+  .article-card[dir="rtl"] .article-body p,
+  .article-card[dir="rtl"] .article-body li,
+  .article-card[dir="ltr"] .article-body p,
+  .article-card[dir="ltr"] .article-body li { font-size: 1.02rem; }
   html { scroll-padding-top: 7.25rem; }
+}
+
+@media (max-width: 420px) {
+  .crest { width: 48px; height: 48px; padding: 5px; }
+  .brand-mark { font-size: 0.9rem; }
+  .brand-name { font-size: 0.72rem; letter-spacing: 0; }
+  .lang-switch button { min-width: 2.5rem; padding-inline: 0.4rem; }
+  .icon-btn { width: 2.4rem; height: 2.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -796,6 +895,8 @@ body.lightbox-open { overflow: hidden; }
 
 @media print {
   .site-header, .skip, .actions, .to-top, .menu-toggle, .theme-toggle, .lang-switch, .social-list { display: none !important; }
+  .article-toggle { display: none !important; }
+  .article-body[hidden] { display: block !important; }
   body { background: #fff; color: #111; }
   a { text-decoration: underline; }
 }

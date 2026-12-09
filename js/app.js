@@ -275,8 +275,9 @@
     document.getElementById("person-title-en").textContent = profile.title.en;
     document.getElementById("hero-slogan").textContent = text(profile.headline);
     document.getElementById("hero-summary").textContent = text(profile.summary);
-    document.getElementById("brand-name").textContent = text(profile.shortName);
-    document.getElementById("footer-name").textContent = text(profile.identity) || text(profile.name);
+    const signature = text(profile.signature) || text(profile.identity);
+    document.getElementById("brand-name").textContent = signature;
+    document.getElementById("footer-name").textContent = signature;
     document.getElementById("year").textContent = String(new Date().getFullYear());
     const photo = document.getElementById("portrait-img");
     if (photo) photo.alt = text(profile.photoAlt) || text(profile.name);
@@ -533,30 +534,111 @@
     return visible.length;
   }
 
+  function appendParagraphs(parent, paragraphs) {
+    (paragraphs || []).forEach(function (paragraph) {
+      if (!paragraph) return;
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      parent.append(p);
+    });
+  }
+
+  function appendPoints(parent, points) {
+    if (!points || !points.length) return;
+    const list = document.createElement("ul");
+    points.forEach(function (point) {
+      if (!point) return;
+      const li = document.createElement("li");
+      li.textContent = point;
+      list.append(li);
+    });
+    if (list.childElementCount) parent.append(list);
+  }
+
   function renderArticles() {
     const root = document.getElementById("writing-root");
+    if (!root) return;
     root.replaceChildren();
+    const lang = state.lang === "en" ? "en" : "ar";
+    const dir = lang === "ar" ? "rtl" : "ltr";
     (content.articles || []).forEach(function (item) {
       const title = text(item.title);
-      const paragraphs = item.body && item.body[state.lang] ? item.body[state.lang] : [];
-      if (!title && !paragraphs.length) return;
+      const sections = item.sections && item.sections[lang] ? item.sections[lang] : [];
+      const paragraphs = item.body && item.body[lang] ? item.body[lang] : [];
+      if (!title && !sections.length && !paragraphs.length) return;
       const card = document.createElement("article");
       card.className = "article-card";
+      card.lang = lang;
+      card.dir = dir;
+      const slug = typeof item.id === "string" ? item.id.trim() : "";
+      if (slug) card.id = "article-" + slug;
+      const topic = text(item.topic);
+      if (topic) {
+        const kicker = document.createElement("p");
+        kicker.className = "kicker";
+        kicker.textContent = topic;
+        card.append(kicker);
+      }
       const heading = document.createElement("h3");
+      if (slug) heading.id = "article-title-" + slug;
       heading.textContent = title;
       card.append(heading);
-      if (typeof item.date === "string" && item.date.trim()) {
+      if (slug) card.setAttribute("aria-labelledby", heading.id);
+      const metaBits = [];
+      const reading = text(item.reading);
+      if (reading) metaBits.push(reading);
+      if (typeof item.date === "string" && item.date.trim()) metaBits.push(item.date.trim());
+      if (metaBits.length) {
         const time = document.createElement("p");
         time.className = "meta";
-        time.textContent = item.date.trim();
+        time.textContent = metaBits.join(" · ");
         card.append(time);
       }
-      paragraphs.forEach(function (paragraph) {
-        if (!paragraph) return;
-        const p = document.createElement("p");
-        p.textContent = paragraph;
-        card.append(p);
+      const summaryText = text(item.summary);
+      if (summaryText) {
+        const summary = document.createElement("p");
+        summary.className = "article-summary";
+        summary.textContent = summaryText;
+        card.append(summary);
+      }
+      if (!sections.length && !paragraphs.length) {
+        root.append(card);
+        return;
+      }
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "article-toggle";
+      const body = document.createElement("div");
+      body.className = "article-body";
+      body.hidden = true;
+      const syncToggle = function () {
+        const open = !body.hidden;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.textContent = open ? ui("writing.hide") : ui("writing.read");
+      };
+      syncToggle();
+      toggle.addEventListener("click", function () {
+        body.hidden = !body.hidden;
+        syncToggle();
       });
+      if (sections.length) {
+        sections.forEach(function (section) {
+          const block = document.createElement("section");
+          if (section.heading) {
+            const subhead = document.createElement("h4");
+            subhead.textContent = section.heading;
+            block.append(subhead);
+          }
+          appendParagraphs(block, section.paragraphs);
+          appendPoints(block, section.points);
+          appendParagraphs(block, section.closing);
+          if (block.childElementCount) body.append(block);
+        });
+      } else {
+        appendParagraphs(body, paragraphs);
+      }
+      card.append(toggle);
+      card.append(body);
       root.append(card);
     });
   }
