@@ -1,6 +1,14 @@
 # AHK Personal Portfolio
 
-موقع شخصي ثابت لعبدالناصر حسين حميد الخراشي، الإصدار 1.5. HTML وCSS وJavaScript فقط.
+موقع شخصي ثابت لعبدالناصر حسين حميد الخراشي، الإصدار 1.6. HTML وCSS وJavaScript فقط.
+
+## V1.6
+
+- Professional credentials and certificates inside the Education section.
+- Six featured cards and a dialog listing all permitted credentials.
+- Filters by type, field and year, with counts calculated from the data.
+- Text-only cards. No original documents, images, personal data or certificate numbers.
+- Public Coursera verification links after review.
 
 ## V1.5
 
@@ -20,6 +28,7 @@
 
 - النصوص والمسارات والمشاريع والمقالات والروابط: `js/content.js`
 - لإضافة مقال: انسخ عنصراً من `articles` واملأ `title` و`summary` و`sections` (أو `body`) بالعربية والإنجليزية.
+- المؤهلات والشهادات: `credentials` في `js/content.js` (`featured` للبطاقات المميزة، و`count` للبطاقات المجمّعة). الخبرات التدريبية السابقة غير الموثقة: `education`.
 - الاسم بجوار الشعار في الشريط العلوي والتذييل: `profile.signature`.
 - الصورة والشعارات الأصلية تبقى في `assets/images/` دون تعديل. الموقع يستخدم النسخ الأخف في `assets/images/opt/`.
 - معرض نماذج Excel مُخفى مؤقتاً (`galleryEnabled: false` في `js/content.js`). البنية جاهزة للتفعيل لاحقاً دون رفع المعاينات قبل الاعتماد.

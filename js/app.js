@@ -401,27 +401,25 @@
     const jump = document.getElementById("cv-jump");
     if (root) {
       root.replaceChildren();
-      (content.education || []).forEach(function (item) {
+      const prior = (content.education || []).map(function (item) { return text(item.title); }).filter(Boolean);
+      if (prior.length) {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "card prior-card";
         const heading = document.createElement("h3");
-        heading.textContent = text(item.title);
-        card.append(heading);
-        const detail = text(item.detail);
-        if (detail) {
-          const line = document.createElement("p");
-          line.textContent = detail;
-          card.append(line);
-        }
-        const note = text(item.note);
-        if (note) {
-          const extra = document.createElement("p");
-          extra.className = "domain-note";
-          extra.textContent = note;
-          card.append(extra);
-        }
+        heading.textContent = ui("credentials.priorTitle");
+        const list = document.createElement("ul");
+        list.className = "chips";
+        prior.forEach(function (label) {
+          const li = document.createElement("li");
+          li.textContent = label;
+          list.append(li);
+        });
+        const note = document.createElement("p");
+        note.className = "domain-note";
+        note.textContent = ui("credentials.priorNote");
+        card.append(heading, list, note);
         root.append(card);
-      });
+      }
     }
     if (languages) {
       languages.replaceChildren();
@@ -455,6 +453,201 @@
     if (jump) jump.hidden = count === 0;
     const block = document.getElementById("cv");
     if (block) block.hidden = count === 0;
+  }
+
+  const CRED_GROUPS = [
+    { id: "qualifications", types: ["academic", "program"] },
+    { id: "development", types: ["course"] },
+    { id: "participation", types: ["participation"] }
+  ];
+  const CRED_TYPES = ["academic", "program", "course", "participation"];
+  state.credFilters = { type: "", field: "", year: "" };
+
+  function formatUi(path, values) {
+    return ui(path).replace(/\{(\w+)\}/g, function (match, key) {
+      return values[key] != null ? String(values[key]) : match;
+    });
+  }
+
+  function markLatin(node) {
+    const value = node.textContent;
+    if (/[A-Za-z]/.test(value) && !/[\u0600-\u06FF]/.test(value)) {
+      node.lang = "en";
+      node.dir = "ltr";
+    }
+  }
+
+  function credYear(item) {
+    return typeof item.date === "string" && /^\d{4}/.test(item.date) ? item.date.slice(0, 4) : "";
+  }
+
+  function credentialList() {
+    return (content.credentials || []).filter(function (item) {
+      return text(item.title) && CRED_TYPES.indexOf(item.type) !== -1;
+    });
+  }
+
+  function byDateDesc(a, b) {
+    return String(b.date || "").localeCompare(String(a.date || ""));
+  }
+
+  function credentialCard(item) {
+    const card = document.createElement("article");
+    card.className = "card cred-card";
+    card.dataset.type = item.type;
+    const pill = document.createElement("p");
+    pill.className = "pill";
+    pill.textContent = ui("credentials.types." + item.type);
+    const heading = document.createElement("h4");
+    heading.textContent = text(item.title);
+    markLatin(heading);
+    card.append(pill, heading);
+    const issuerText = item.corporate ? ui("credentials.corporate") : text(item.issuer);
+    if (issuerText) {
+      const issuer = document.createElement("p");
+      issuer.className = "cred-issuer";
+      issuer.textContent = issuerText;
+      card.append(issuer);
+    }
+    const bits = [text(item.period) || credYear(item), ui("credentials.fields." + item.field)];
+    if (item.count > 1) bits.push(formatUi("credentials.levels", { n: item.count }));
+    const meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = bits.filter(Boolean).join(" · ");
+    card.append(meta);
+    const note = text(item.note);
+    if (note) {
+      const extra = document.createElement("p");
+      extra.className = "domain-note";
+      extra.textContent = note;
+      card.append(extra);
+    }
+    const href = safeUrl(item.verify);
+    if (href && isWebLink(href)) {
+      const link = document.createElement("a");
+      link.className = "cred-verify";
+      link.href = href;
+      link.textContent = ui("credentials.verify");
+      externalize(link);
+      card.append(link);
+    }
+    return card;
+  }
+
+  function fillSelect(select, options, key) {
+    if (!select) return;
+    const current = state.credFilters[key];
+    select.replaceChildren();
+    const all = document.createElement("option");
+    all.value = "";
+    all.textContent = ui("credentials.all");
+    select.append(all);
+    options.forEach(function (option) {
+      const node = document.createElement("option");
+      node.value = option.value;
+      node.textContent = option.label;
+      select.append(node);
+    });
+    const valid = options.some(function (option) { return option.value === current; });
+    state.credFilters[key] = valid ? current : "";
+    select.value = state.credFilters[key];
+  }
+
+  function fillCredentialFilters(list) {
+    const types = CRED_TYPES.filter(function (type) {
+      return list.some(function (item) { return item.type === type; });
+    });
+    fillSelect(document.getElementById("credentials-filter-type"), types.map(function (type) {
+      return { value: type, label: ui("credentials.types." + type) };
+    }), "type");
+    const fieldOrder = Object.keys((content.ui[state.lang].credentials || {}).fields || {});
+    const fields = fieldOrder.filter(function (field) {
+      return list.some(function (item) { return item.field === field; });
+    });
+    fillSelect(document.getElementById("credentials-filter-field"), fields.map(function (field) {
+      return { value: field, label: ui("credentials.fields." + field) };
+    }), "field");
+    const years = [];
+    list.forEach(function (item) {
+      const year = credYear(item);
+      if (year && years.indexOf(year) === -1) years.push(year);
+    });
+    years.sort(function (a, b) { return b.localeCompare(a); });
+    fillSelect(document.getElementById("credentials-filter-year"), years.map(function (year) {
+      return { value: year, label: year };
+    }), "year");
+  }
+
+  function renderCredentialResults() {
+    const root = document.getElementById("credentials-results");
+    if (!root) return;
+    const list = credentialList();
+    const filters = state.credFilters;
+    const filtered = list.filter(function (item) {
+      return (!filters.type || item.type === filters.type) &&
+        (!filters.field || item.field === filters.field) &&
+        (!filters.year || credYear(item) === filters.year);
+    });
+    const showing = document.getElementById("credentials-showing");
+    if (showing) showing.textContent = formatUi("credentials.showing", { shown: filtered.length, total: list.length });
+    root.replaceChildren();
+    if (!filtered.length) {
+      const empty = document.createElement("p");
+      empty.className = "cred-empty";
+      empty.textContent = ui("credentials.empty");
+      root.append(empty);
+      return;
+    }
+    CRED_GROUPS.forEach(function (group) {
+      const items = filtered.filter(function (item) { return group.types.indexOf(item.type) !== -1; }).sort(byDateDesc);
+      if (!items.length) return;
+      const section = document.createElement("section");
+      section.className = "cred-group";
+      const heading = document.createElement("h3");
+      heading.textContent = ui("credentials.groups." + group.id) + " (" + items.length + ")";
+      const grid = document.createElement("div");
+      grid.className = "cards cred-modal-grid";
+      items.forEach(function (item) { grid.append(credentialCard(item)); });
+      section.append(heading, grid);
+      root.append(section);
+    });
+  }
+
+  function renderCredentials() {
+    const list = credentialList();
+    const featuredRoot = document.getElementById("credentials-featured");
+    if (featuredRoot) {
+      featuredRoot.replaceChildren();
+      list.filter(function (item) { return item.featured > 0; })
+        .sort(function (a, b) { return a.featured - b.featured; })
+        .slice(0, 6)
+        .forEach(function (item) { featuredRoot.append(credentialCard(item)); });
+    }
+    const certs = list.reduce(function (sum, item) { return sum + (item.count > 1 ? item.count : 1); }, 0);
+    const summary = document.getElementById("credentials-summary");
+    if (summary) summary.textContent = formatUi("credentials.summary", { cards: list.length, certs: certs });
+    const bar = document.querySelector(".cred-bar");
+    if (bar) bar.hidden = list.length === 0;
+    fillCredentialFilters(list);
+    renderCredentialResults();
+  }
+
+  function openCredentials() {
+    const dialog = document.getElementById("credentials-dialog");
+    if (!dialog || dialog.open) return;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    document.body.classList.add("dialog-open");
+  }
+
+  function closeCredentials() {
+    const dialog = document.getElementById("credentials-dialog");
+    if (!dialog || !dialog.open) return;
+    if (typeof dialog.close === "function") dialog.close();
+    else {
+      dialog.removeAttribute("open");
+      dialog.dispatchEvent(new Event("close"));
+    }
   }
 
   function renderExperience() {
@@ -775,6 +968,7 @@
     renderCareer();
     renderHighlights();
     renderEducation();
+    renderCredentials();
     renderEcosystem();
     renderServices();
     renderGallery();
@@ -826,6 +1020,36 @@
     if (lightbox) {
       lightbox.addEventListener("click", function (event) {
         if (event.target === lightbox) closeLightbox();
+      });
+    }
+
+    const credDialog = document.getElementById("credentials-dialog");
+    const credOpen = document.getElementById("credentials-open");
+    if (credOpen) credOpen.addEventListener("click", openCredentials);
+    const credClose = document.getElementById("credentials-close");
+    if (credClose) credClose.addEventListener("click", closeCredentials);
+    if (credDialog) {
+      credDialog.addEventListener("click", function (event) {
+        if (event.target === credDialog) closeCredentials();
+      });
+      credDialog.addEventListener("close", function () {
+        document.body.classList.remove("dialog-open");
+        if (credOpen) credOpen.focus();
+      });
+    }
+    [["credentials-filter-type", "type"], ["credentials-filter-field", "field"], ["credentials-filter-year", "year"]].forEach(function (pair) {
+      const select = document.getElementById(pair[0]);
+      if (!select) return;
+      select.addEventListener("change", function () {
+        state.credFilters[pair[1]] = select.value;
+        renderCredentialResults();
+      });
+    });
+    const credReset = document.getElementById("credentials-reset");
+    if (credReset) {
+      credReset.addEventListener("click", function () {
+        state.credFilters = { type: "", field: "", year: "" };
+        renderCredentials();
       });
     }
 
