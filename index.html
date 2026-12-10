@@ -229,6 +229,12 @@
           <h2 id="education-title" data-t="education.title">التعليم والشهادات</h2>
           <p class="lead" data-t="education.lead">شهادات التدريب تبقى شهادات مشاركة وتدريب، ولا تُعرض كاعتمادات مهنية دولية.</p>
         </div>
+        <h3 class="subhead cred-subhead" data-t="credentials.featured">مؤهلات وشهادات مختارة</h3>
+        <div class="cards cards-3 cred-grid" id="credentials-featured"></div>
+        <div class="cred-bar">
+          <p class="cred-summary" id="credentials-summary"></p>
+          <button type="button" class="btn btn-line" id="credentials-open" aria-haspopup="dialog" aria-controls="credentials-dialog" data-t="credentials.openAll">عرض جميع المؤهلات والشهادات</button>
+        </div>
         <div class="stack" id="education-root"></div>
         <h3 class="subhead" data-t="education.languages">اللغات</h3>
         <ul class="chips" id="language-root"></ul>
@@ -259,6 +265,24 @@
       </div>
     </section>
   </main>
+
+  <dialog class="cred-dialog" id="credentials-dialog" aria-labelledby="credentials-dialog-title">
+    <div class="cred-dialog-inner">
+      <div class="cred-dialog-head">
+        <h2 id="credentials-dialog-title" data-t="credentials.dialogTitle">جميع المؤهلات والشهادات</h2>
+        <button type="button" class="cred-close" id="credentials-close" data-t="credentials.close">إغلاق</button>
+      </div>
+      <p class="cred-note" data-t="credentials.dialogNote"></p>
+      <div class="cred-filters">
+        <label><span data-t="credentials.filterType">النوع</span><select id="credentials-filter-type"></select></label>
+        <label><span data-t="credentials.filterField">المجال</span><select id="credentials-filter-field"></select></label>
+        <label><span data-t="credentials.filterYear">السنة</span><select id="credentials-filter-year"></select></label>
+        <button type="button" class="btn btn-line cred-reset" id="credentials-reset" data-t="credentials.reset">إعادة الضبط</button>
+      </div>
+      <p class="cred-showing" id="credentials-showing" aria-live="polite"></p>
+      <div class="cred-results" id="credentials-results"></div>
+    </div>
+  </dialog>
 
   <div class="lightbox" id="lightbox" hidden>
     <button type="button" class="lightbox-close" id="lightbox-close" data-t="gallery.close">إغلاق</button>

@@ -371,36 +371,226 @@ window.AHK_CONTENT = {
   ],
 
   education: [
+    { title: { ar: "المشاركة والتدريب في SAP MM", en: "Participation and training in SAP MM" } },
+    { title: { ar: "إدارة استمرارية الأعمال في الأزمات", en: "Business continuity management during crises" } },
+    { title: { ar: "تدريب أنظمة التوزيع المباشر DSD", en: "Training in DSD direct distribution systems" } }
+  ],
+
+  // Text-only credential cards. Original documents, photos, grades, serial numbers,
+  // QR codes and signatures are never published. Employer-internal courses are excluded.
+  credentials: [
     {
-      title: { ar: "بكالوريوس محاسبة", en: "Bachelor of Accounting" },
-      detail: { ar: "جامعة صنعاء، 2007.", en: "Sana'a University, 2007." }
+      id: "bachelor-accounting",
+      type: "academic",
+      field: "finance",
+      date: "2007-06",
+      featured: 1,
+      title: { ar: "بكالوريوس التجارة، تخصص المحاسبة", en: "Bachelor of Commerce, Accounting" },
+      issuer: { ar: "جامعة صنعاء، كلية التجارة والاقتصاد", en: "Sana'a University, Faculty of Commerce and Economics" }
     },
     {
-      title: { ar: "شهادة مشاركة وتدريب في SAP MM", en: "Certificate of participation and training in SAP MM" },
-      detail: { ar: "شهادة مشاركة وتدريب.", en: "A participation and training certificate." },
+      id: "eada-program",
+      type: "program",
+      field: "career",
+      date: "2007-03",
+      period: { ar: "2006–2007", en: "2006–2007" },
+      title: { ar: "برنامج إيدا لتأهيل الشباب قبل التوجه لسوق العمل", en: "EADA Youth Program Before Going to the Labor Market" },
+      issuer: { ar: "Electronic Academic Development Association", en: "Electronic Academic Development Association" }
+    },
+    {
+      id: "effective-leadership",
+      type: "course",
+      field: "leadership",
+      date: "2023-06",
+      featured: 2,
+      corporate: true,
+      title: { ar: "مهارات القيادة الفعالة", en: "Effective Leadership Skills" }
+    },
+    {
+      id: "code-of-conduct",
+      type: "course",
+      field: "workplace",
+      date: "2024-02",
+      corporate: true,
+      title: { ar: "قواعد السلوك المهني وأخلاقيات العمل", en: "Professional Code of Conduct and Work Ethics" }
+    },
+    {
+      id: "network-fundamentals",
+      type: "course",
+      field: "tech",
+      date: "2024-08",
+      corporate: true,
+      title: { ar: "أساسيات إدارة الشبكات", en: "Network Administration Fundamentals" }
+    },
+    {
+      id: "innovation-program",
+      type: "course",
+      field: "projects",
+      date: "2025-02",
+      corporate: true,
+      title: { ar: "برنامج الابتكار", en: "Innovation Program" }
+    },
+    {
+      id: "project-management",
+      type: "course",
+      field: "projects",
+      date: "2025-03",
+      featured: 3,
+      corporate: true,
+      title: { ar: "أساسيات إدارة المشروعات", en: "Project Management Fundamentals" }
+    },
+    {
+      id: "ai-business",
+      type: "course",
+      field: "tech",
+      date: "2025-05",
+      featured: 4,
+      corporate: true,
+      title: { ar: "الذكاء الاصطناعي في الأعمال", en: "AI in Business" }
+    },
+    {
+      id: "public-health",
+      type: "course",
+      field: "workplace",
+      date: "2025-05",
+      corporate: true,
+      title: { ar: "الصحة العامة", en: "Public Health" }
+    },
+    {
+      id: "powerpoint",
+      type: "course",
+      field: "office",
+      date: "2025-07",
+      featured: 6,
+      title: { ar: "Work Smarter with Microsoft PowerPoint", en: "Work Smarter with Microsoft PowerPoint" },
+      issuer: { ar: "Microsoft عبر Coursera", en: "Microsoft via Coursera" },
+      verify: "https://coursera.org/verify/9JS8H6GHZMFV"
+    },
+    {
+      id: "digital-safety",
+      type: "course",
+      field: "tech",
+      date: "2025-07",
+      title: { ar: "Digital Safety and Security", en: "Digital Safety and Security" },
+      issuer: { ar: "Arizona State University عبر Coursera", en: "Arizona State University via Coursera" },
+      verify: "https://coursera.org/verify/XEKK8BK9U1O6"
+    },
+    {
+      id: "effective-goals",
+      type: "course",
+      field: "leadership",
+      date: "2026-05",
+      corporate: true,
+      title: { ar: "تحديد أهداف فعالة", en: "Setting Effective Goals" }
+    },
+    {
+      id: "supervisory-skills",
+      type: "course",
+      field: "leadership",
+      date: "2026-05",
+      corporate: true,
+      title: { ar: "المهارات الإشرافية", en: "Supervisory Skills" }
+    },
+    {
+      id: "employee-motivation",
+      type: "course",
+      field: "leadership",
+      date: "2026-05",
+      corporate: true,
+      title: { ar: "مهارات تحفيز العاملين", en: "Employee Motivation Skills" }
+    },
+    {
+      id: "problem-solving",
+      type: "course",
+      field: "leadership",
+      date: "2026-11",
+      featured: 5,
+      corporate: true,
+      title: { ar: "حل المشكلات واتخاذ القرارات", en: "Problem Solving and Decision Making" }
+    },
+    {
+      id: "delegation",
+      type: "course",
+      field: "leadership",
+      date: "2026-11",
+      corporate: true,
+      title: { ar: "فن التفويض", en: "The Art of Delegation" }
+    },
+    {
+      id: "performance-reviews",
+      type: "course",
+      field: "leadership",
+      date: "2026-11",
+      corporate: true,
+      title: { ar: "إجراء مراجعات أداء فعالة", en: "Conducting Effective Performance Reviews" }
+    },
+    {
+      id: "effective-teams",
+      type: "course",
+      field: "leadership",
+      date: "2026-11",
+      corporate: true,
+      title: { ar: "بناء فرق عمل فعالة", en: "Building Effective Teams" }
+    },
+    {
+      id: "team-development",
+      type: "course",
+      field: "leadership",
+      date: "2026-11",
+      corporate: true,
+      title: { ar: "مهارات تطوير فريق العمل", en: "Team Development Skills" }
+    },
+    {
+      id: "english-levels",
+      type: "course",
+      field: "languages",
+      date: "2013-01",
+      count: 5,
+      period: { ar: "آخر مستوى: 2012–2013", en: "Latest level: 2012–2013" },
+      title: { ar: "برنامج اللغة الإنجليزية", en: "English Language Program" },
+      issuer: { ar: "Advance Institute، صنعاء", en: "Advance Institute, Sana'a" },
       note: {
-        ar: "ليست اعتماداً مهنياً دولياً.",
-        en: "Not an international professional accreditation."
+        ar: "خمسة مستويات: Basic A وBasic B وWeaving It Together 1 وLevel 1A وLevel 1B.",
+        en: "Five levels: Basic A, Basic B, Weaving It Together 1, Level 1A and Level 1B."
       }
     },
     {
-      title: { ar: "شهادة إدارة استمرارية الأعمال في الأزمات", en: "Certificate in business continuity management during crises" },
-      detail: { ar: "شهادة تدريب.", en: "A training certificate." },
-      note: {
-        ar: "لا تُعرض كاعتماد مهني دولي.",
-        en: "Not presented as an international professional accreditation."
-      }
+      id: "access-course",
+      type: "course",
+      field: "office",
+      date: "2004-08",
+      title: { ar: "دورة Microsoft Access", en: "Microsoft Access course" },
+      issuer: { ar: "معهد الرسالة للكمبيوتر واللغات، صنعاء", en: "Al-Risalah Institute for Computer and Languages, Sana'a" }
     },
     {
-      title: { ar: "تدريب أنظمة التوزيع المباشر DSD", en: "Training in DSD direct distribution systems" },
-      detail: { ar: "تدريب مهني.", en: "Professional training." }
+      id: "financial-analysis",
+      type: "participation",
+      field: "finance",
+      date: "2014-09",
+      title: { ar: "الاتجاهات الحديثة في التحليل المالي", en: "Modern Trends in Financial Analysis" },
+      issuer: { ar: "مركز طيبة للتنمية البشرية", en: "Taiba Center for Human Development" }
     },
     {
-      title: { ar: "دورات التطوير المهني عبر منصة تنوير", en: "Professional development courses on the Tanweer platform" },
-      detail: {
-        ar: "عبر منصة تنوير التابعة لمجموعة هائل سعيد أنعم.",
-        en: "Through the Tanweer platform of Hayel Saeed Anam Group."
-      }
+      id: "census-fieldwork",
+      type: "participation",
+      field: "statistics",
+      date: "2004-12",
+      title: {
+        ar: "العمل الميداني للتعداد العام للسكان والمساكن والمنشآت 2004",
+        en: "Field work for the 2004 General Census of Population, Housing and Establishments"
+      },
+      issuer: { ar: "الجهاز المركزي للإحصاء", en: "Central Statistical Organization" }
+    },
+    {
+      id: "census-data-entry",
+      type: "participation",
+      field: "statistics",
+      date: "2005-12",
+      title: {
+        ar: "الإدخال الآلي لبيانات التعداد العام 2004",
+        en: "Computerized data entry for the 2004 General Census"
+      },
+      issuer: { ar: "الجهاز المركزي للإحصاء", en: "Central Statistical Organization" }
     }
   ],
 
@@ -1019,8 +1209,50 @@ window.AHK_CONTENT = {
       education: {
         kicker: "التعليم",
         title: "التعليم والشهادات",
-        lead: "شهادات التدريب تبقى شهادات مشاركة وتدريب، ولا تُعرض كاعتمادات مهنية دولية.",
+        lead: "مؤهل أكاديمي ودورات تدريبية وشهادات مشاركة في بطاقات نصية، دون نشر الوثائق الأصلية. الدورات التدريبية لا تُعرض كاعتمادات مهنية دولية.",
         languages: "اللغات"
+      },
+      credentials: {
+        featured: "مؤهلات وشهادات مختارة",
+        openAll: "عرض جميع المؤهلات والشهادات",
+        summary: "عدد البطاقات: {cards} · عدد الشهادات: {certs}",
+        dialogTitle: "جميع المؤهلات والشهادات",
+        dialogNote: "بطاقات نصية فقط، دون الوثائق الأصلية أو البيانات الشخصية أو أرقام الشهادات. الدورات التدريبية ليست اعتمادات مهنية دولية.",
+        close: "إغلاق",
+        filterType: "النوع",
+        filterField: "المجال",
+        filterYear: "السنة",
+        all: "الكل",
+        reset: "إعادة الضبط",
+        showing: "المعروض: {shown} من {total}",
+        empty: "لا توجد نتائج مطابقة للمرشحات المختارة.",
+        verify: "رابط تحقق عام",
+        corporate: "برنامج تدريب مؤسسي",
+        levels: "{n} مستويات مجمّعة",
+        priorTitle: "خبرات تدريبية سابقة",
+        priorNote: "تُذكر كخبرات تدريبية سابقة، ولا تُعرض ضمن الشهادات الموثقة.",
+        groups: {
+          qualifications: "المؤهلات",
+          development: "التطوير المهني",
+          participation: "المشاركات السابقة"
+        },
+        types: {
+          academic: "مؤهل أكاديمي",
+          program: "برنامج تأهيلي",
+          course: "دورة تدريبية",
+          participation: "شهادة مشاركة"
+        },
+        fields: {
+          finance: "المحاسبة والمالية",
+          leadership: "القيادة والإدارة",
+          projects: "المشاريع والابتكار",
+          tech: "التقنية والأمن الرقمي",
+          office: "التطبيقات المكتبية",
+          languages: "اللغات",
+          workplace: "بيئة العمل والسلوك المهني",
+          statistics: "الإحصاء والبيانات",
+          career: "التأهيل لسوق العمل"
+        }
       },
       cv: { title: "السيرة الذاتية" },
       ecosystem: {
@@ -1117,8 +1349,50 @@ window.AHK_CONTENT = {
       education: {
         kicker: "Education",
         title: "Education and certificates",
-        lead: "Training certificates remain certificates of participation and training. They are not presented as international professional accreditations.",
+        lead: "An academic qualification, training courses and participation certificates, shown as text cards without the original documents. Training courses are not presented as international professional accreditations.",
         languages: "Languages"
+      },
+      credentials: {
+        featured: "Selected qualifications and certificates",
+        openAll: "View all qualifications and certificates",
+        summary: "Cards: {cards} · Certificates: {certs}",
+        dialogTitle: "All qualifications and certificates",
+        dialogNote: "Text cards only, without original documents, personal data or certificate numbers. Training courses are not international professional accreditations.",
+        close: "Close",
+        filterType: "Type",
+        filterField: "Field",
+        filterYear: "Year",
+        all: "All",
+        reset: "Reset",
+        showing: "Showing {shown} of {total}",
+        empty: "No results match the selected filters.",
+        verify: "Public verification link",
+        corporate: "Corporate training program",
+        levels: "{n} levels grouped",
+        priorTitle: "Earlier training experience",
+        priorNote: "Listed as earlier training experience, not among the documented certificates.",
+        groups: {
+          qualifications: "Qualifications",
+          development: "Professional development",
+          participation: "Earlier participation"
+        },
+        types: {
+          academic: "Academic qualification",
+          program: "Qualifying program",
+          course: "Training course",
+          participation: "Participation certificate"
+        },
+        fields: {
+          finance: "Accounting and finance",
+          leadership: "Leadership and management",
+          projects: "Projects and innovation",
+          tech: "Technology and digital security",
+          office: "Office applications",
+          languages: "Languages",
+          workplace: "Workplace and professional conduct",
+          statistics: "Statistics and data",
+          career: "Labor-market readiness"
+        }
       },
       cv: { title: "Curriculum vitae" },
       ecosystem: {
