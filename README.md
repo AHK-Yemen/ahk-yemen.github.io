@@ -1,6 +1,16 @@
 # AHK Personal Portfolio
 
-موقع شخصي ثابت لعبدالناصر حسين حميد الخراشي، الإصدار 1.6. HTML وCSS وJavaScript فقط.
+موقع شخصي ثابت لعبدالناصر حسين حميد الخراشي، الإصدار 1.7. HTML وCSS وJavaScript فقط.
+
+## V1.7
+
+- Digital Products showcase: AHK AI Command Center, AHK LaunchBench, and AHK Personal Portfolio.
+- Subscription Manager merged into Command Center as an internal module, not a separate product card.
+- Digital Services showcase with five interest areas and detail dialogs: websites and apps, administrative automation, AI solutions, dashboards and reports, and business management tools.
+- Smart inquiry banner from product or service dialogs to the Contact section, with clear selection.
+- SEO updates: canonical URL, absolute Open Graph image, locale tags, refined meta description, and Person/WebSite JSON-LD.
+- Responsive Arabic/English support with light and dark themes.
+- Remaining non-blocking note: optional product preview images are not included yet; empty image slots are not shown.
 
 ## V1.6
 
@@ -29,6 +39,7 @@
 - النصوص والمسارات والمشاريع والمقالات والروابط: `js/content.js`
 - لإضافة مقال: انسخ عنصراً من `articles` واملأ `title` و`summary` و`sections` (أو `body`) بالعربية والإنجليزية.
 - المؤهلات والشهادات: `credentials` في `js/content.js` (`featured` للبطاقات المميزة، و`count` للبطاقات المجمّعة). الخبرات التدريبية السابقة غير الموثقة: `education`.
+- المنتجات الرقمية: `products` في `js/content.js` (`statusKey` و`features` و`planned` و`modules`). الخدمات: `services.items` مع تنويه موحّد في `services.notice`.
 - الاسم بجوار الشعار في الشريط العلوي والتذييل: `profile.signature`.
 - الصورة والشعارات الأصلية تبقى في `assets/images/` دون تعديل. الموقع يستخدم النسخ الأخف في `assets/images/opt/`.
 - معرض نماذج Excel مُخفى مؤقتاً (`galleryEnabled: false` في `js/content.js`). البنية جاهزة للتفعيل لاحقاً دون رفع المعاينات قبل الاعتماد.

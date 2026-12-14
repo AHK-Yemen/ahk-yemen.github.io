@@ -3,8 +3,13 @@
 (function () {
   const content = window.AHK_CONTENT;
   const SVG = "http://www.w3.org/2000/svg";
-  const state = { lang: document.documentElement.lang === "en" ? "en" : "ar" };
+  const state = {
+    lang: document.documentElement.lang === "en" ? "en" : "ar",
+    inquiry: null,
+    showcaseTrigger: null
+  };
   const nav = document.getElementById("site-nav");
+  const SITE_ORIGIN = "https://ahk-yemen.github.io/";
 
   const ICON_PATHS = {
     facebook: ["M14 7h3V4h-3c-2 0-3.2 1.3-3.2 3.2V9H8v3h2.8v8h3v-8H17l.5-3h-3.7V7.6c0-.4.3-.6.7-.6z"],
@@ -19,7 +24,15 @@
       "M16.4 19.2a1.1 1.1 0 1 0 0.02 0"
     ],
     services: ["M4 7h16", "M4 12h16", "M4 17h10"],
-    products: ["M7 4h10v16H7z", "M10 8h4", "M10 12h4"]
+    products: ["M7 4h10v16H7z", "M10 8h4", "M10 12h4"],
+    command: ["M4 7h16v10H4z", "M8 7V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8V7", "M9 12h6", "M9 15h4"],
+    launch: ["M12 19V9", "M8.5 12.5 12 9l3.5 3.5", "M6 19h12", "M7.5 7.5c2-3 7-3 9 0"],
+    portfolio: ["M5 8h14v11H5z", "M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8", "M5 12h14"],
+    web: ["M4 7h16v11H4z", "M4 10h16", "M8 7v3", "M12 13h4"],
+    automation: ["M5 12h3l2-5 3 10 2-5h4", "M5 18h14"],
+    ai: ["M12 4.5v2", "M12 17.5v2", "M4.5 12h2", "M17.5 12h2", "M7 7l1.4 1.4", "M15.6 15.6 17 17", "M17 7l-1.4 1.4", "M8.4 15.6 7 17", "M12 9.2a2.8 2.8 0 1 0 0.02 0"],
+    dashboard: ["M4 5h7v7H4z", "M13 5h7v4h-7z", "M13 11h7v8h-7z", "M4 14h7v5H4z"],
+    tools: ["M14.5 5.5 18.5 9.5", "M8 15l-3 3", "M10.2 6.8a3.2 3.2 0 0 1 4.5 4.5L9 17H7v-2l5.7-5.7"]
   };
 
   function ui(path) {
@@ -143,15 +156,269 @@
   }
 
   function renderServices() {
-    const root = document.getElementById("services-areas");
+    const notice = document.getElementById("services-notice");
+    if (notice) {
+      const note = content.services ? text(content.services.notice) : "";
+      notice.textContent = note;
+      notice.hidden = !note;
+    }
+    const root = document.getElementById("services-root");
     if (!root) return;
     root.replaceChildren();
-    const areas = content.services && content.services.areas ? content.services.areas : [];
-    areas.forEach(function (area) {
-      const item = document.createElement("li");
-      item.textContent = text(area);
-      root.append(item);
+    const items = content.services && content.services.items ? content.services.items : [];
+    items.forEach(function (item) {
+      root.append(serviceCard(item));
     });
+  }
+
+  function serviceCard(item) {
+    const card = document.createElement("article");
+    card.className = "card showcase-card service-card";
+    const mark = document.createElement("div");
+    mark.className = "showcase-icon";
+    mark.setAttribute("aria-hidden", "true");
+    mark.append(iconSvg(item.icon || "services"));
+    const heading = document.createElement("h3");
+    heading.textContent = text(item.title);
+    markLatin(heading);
+    const summary = document.createElement("p");
+    summary.textContent = text(item.summary);
+    const details = document.createElement("button");
+    details.type = "button";
+    details.className = "btn btn-line showcase-open";
+    details.textContent = ui("services.details");
+    details.addEventListener("click", function () {
+      openShowcase("service", item, details);
+    });
+    card.append(mark, heading, summary, details);
+    return card;
+  }
+
+  function productCard(item) {
+    const card = document.createElement("article");
+    const statusKey = item.statusKey === "published" ? "published" : "development";
+    card.className = "card showcase-card product-card is-" + statusKey;
+    const status = document.createElement("p");
+    status.className = "status-bar status-" + statusKey;
+    const dot = document.createElement("span");
+    dot.className = "status-dot";
+    dot.setAttribute("aria-hidden", "true");
+    const statusText = document.createElement("span");
+    statusText.textContent = ui("products.status." + statusKey);
+    status.append(dot, statusText);
+    const mark = document.createElement("div");
+    mark.className = "showcase-icon";
+    mark.setAttribute("aria-hidden", "true");
+    mark.append(iconSvg(item.icon || "products"));
+    const heading = document.createElement("h3");
+    heading.textContent = text(item.title);
+    markLatin(heading);
+    const tagline = document.createElement("p");
+    tagline.textContent = text(item.tagline) || text(item.summary);
+    const actions = document.createElement("div");
+    actions.className = "showcase-actions";
+    const details = document.createElement("button");
+    details.type = "button";
+    details.className = "btn btn-line showcase-open";
+    details.textContent = ui("products.details");
+    details.addEventListener("click", function () {
+      openShowcase("product", item, details);
+    });
+    actions.append(details);
+    const href = safeUrl(item.url);
+    if (href && statusKey === "published") {
+      const visit = document.createElement("a");
+      visit.className = "btn btn-solid";
+      visit.href = href;
+      visit.textContent = ui("products.visit");
+      if (isWebLink(href)) externalize(visit);
+      actions.append(visit);
+    }
+    card.append(status, mark, heading, tagline, actions);
+    return card;
+  }
+
+  function appendDetailBlock(parent, label, bodyText) {
+    if (!bodyText) return;
+    const block = document.createElement("section");
+    block.className = "showcase-block";
+    const head = document.createElement("h3");
+    head.textContent = label;
+    const body = document.createElement("p");
+    body.textContent = bodyText;
+    block.append(head, body);
+    parent.append(block);
+  }
+
+  function appendDetailList(parent, label, items, className) {
+    const values = (items || []).map(function (entry) { return text(entry); }).filter(Boolean);
+    if (!values.length) return;
+    const block = document.createElement("section");
+    block.className = "showcase-block" + (className ? " " + className : "");
+    const head = document.createElement("h3");
+    head.textContent = label;
+    const list = document.createElement("ul");
+    values.forEach(function (value) {
+      const li = document.createElement("li");
+      li.textContent = value;
+      list.append(li);
+    });
+    block.append(head, list);
+    parent.append(block);
+  }
+
+  function openShowcase(kind, item, trigger) {
+    const dialog = document.getElementById("showcase-dialog");
+    const title = document.getElementById("showcase-dialog-title");
+    const note = document.getElementById("showcase-dialog-note");
+    const body = document.getElementById("showcase-dialog-body");
+    const actions = document.getElementById("showcase-dialog-actions");
+    const closeBtn = document.getElementById("showcase-close");
+    if (!dialog || !title || !body || !actions) return;
+    state.showcaseTrigger = trigger || null;
+    const isProduct = kind === "product";
+    title.textContent = text(item.title);
+    markLatin(title);
+    if (closeBtn) closeBtn.textContent = ui(isProduct ? "products.close" : "services.close");
+    if (note) note.textContent = ui(isProduct ? "products.dialogNote" : "services.dialogNote");
+    body.replaceChildren();
+    if (isProduct) {
+      const statusKey = item.statusKey === "published" ? "published" : "development";
+      const status = document.createElement("p");
+      status.className = "status-bar status-" + statusKey;
+      const dot = document.createElement("span");
+      dot.className = "status-dot";
+      dot.setAttribute("aria-hidden", "true");
+      const statusText = document.createElement("span");
+      statusText.textContent = ui("products.status." + statusKey);
+      status.append(dot, statusText);
+      body.append(status);
+      appendDetailBlock(body, ui("products.problem"), text(item.problem));
+      appendDetailBlock(body, ui("products.solution"), text(item.solution));
+      appendDetailList(body, ui("products.features"), item.features, "is-current");
+      appendDetailList(body, ui("products.planned"), item.planned, "is-planned");
+      if (item.modules && item.modules.length) {
+        const block = document.createElement("section");
+        block.className = "showcase-block";
+        const head = document.createElement("h3");
+        head.textContent = ui("products.modules");
+        block.append(head);
+        item.modules.forEach(function (mod) {
+          const sub = document.createElement("div");
+          sub.className = "module-card";
+          const modTitle = document.createElement("h4");
+          modTitle.textContent = text(mod.title);
+          markLatin(modTitle);
+          const modDetail = document.createElement("p");
+          modDetail.textContent = text(mod.detail);
+          sub.append(modTitle, modDetail);
+          block.append(sub);
+        });
+        body.append(block);
+      }
+      const imageSrc = safeUrl(item.image);
+      if (imageSrc) {
+        const figure = document.createElement("figure");
+        figure.className = "showcase-figure";
+        const img = document.createElement("img");
+        img.src = imageSrc;
+        img.alt = text(item.title);
+        img.loading = "lazy";
+        img.decoding = "async";
+        figure.append(img);
+        body.append(figure);
+      }
+    } else {
+      const summary = text(item.summary);
+      if (summary) {
+        const intro = document.createElement("p");
+        intro.className = "showcase-lead";
+        intro.textContent = summary;
+        body.append(intro);
+      }
+      appendDetailBlock(body, ui("services.problem"), text(item.problem));
+      appendDetailList(body, ui("services.examples"), item.examples);
+      appendDetailBlock(body, ui("services.value"), text(item.value));
+    }
+    actions.replaceChildren();
+    const inquire = document.createElement("button");
+    inquire.type = "button";
+    inquire.className = "btn btn-solid";
+    inquire.textContent = ui(isProduct ? "products.inquire" : "services.inquire");
+    inquire.addEventListener("click", function () {
+      setInquiry({
+        kind: kind,
+        id: item.id || "",
+        label: text(item.title)
+      });
+      closeShowcase();
+      setTimeout(function () {
+        if (location.hash !== "#contact") location.hash = "#contact";
+        else {
+          const contact = document.getElementById("contact");
+          if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 0);
+    });
+    actions.append(inquire);
+    if (isProduct) {
+      const href = safeUrl(item.url);
+      if (href && item.statusKey === "published") {
+        const visit = document.createElement("a");
+        visit.className = "btn btn-line";
+        visit.href = href;
+        visit.textContent = ui("products.visit");
+        if (isWebLink(href)) externalize(visit);
+        actions.append(visit);
+      }
+    }
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    document.body.classList.add("dialog-open");
+  }
+
+  function closeShowcase() {
+    const dialog = document.getElementById("showcase-dialog");
+    if (!dialog || !dialog.open) return;
+    if (typeof dialog.close === "function") dialog.close();
+    else {
+      dialog.removeAttribute("open");
+      dialog.dispatchEvent(new Event("close"));
+    }
+  }
+
+  function setInquiry(payload) {
+    state.inquiry = payload && payload.label ? payload : null;
+    renderInquiry();
+  }
+
+  function renderInquiry() {
+    const banner = document.getElementById("inquiry-banner");
+    if (!banner) return;
+    banner.replaceChildren();
+    if (!state.inquiry || !state.inquiry.label) {
+      banner.hidden = true;
+      return;
+    }
+    banner.hidden = false;
+    const label = document.createElement("p");
+    const prefix = document.createElement("span");
+    prefix.textContent = ui("inquiry.label") + ": ";
+    const topic = document.createElement("strong");
+    topic.textContent = state.inquiry.label;
+    markLatin(topic);
+    label.append(prefix, topic);
+    const hint = document.createElement("p");
+    hint.className = "inquiry-hint";
+    hint.textContent = ui("inquiry.hint");
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "btn btn-line";
+    clear.textContent = ui("inquiry.clear");
+    clear.addEventListener("click", function () {
+      setInquiry(null);
+    });
+    banner.append(label, hint, clear);
   }
 
   function openLightbox(src, alt) {
@@ -233,7 +500,13 @@
   }
 
   function renderProducts() {
-    renderCollection("products-root", content.products, ui("products.visit"));
+    const root = document.getElementById("products-root");
+    if (!root) return;
+    root.replaceChildren();
+    (content.products || []).forEach(function (item) {
+      if (!text(item.title)) return;
+      root.append(productCard(item));
+    });
   }
 
   function setMeta() {
@@ -243,16 +516,64 @@
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDesc = document.querySelector('meta[property="og:description"]');
     const ogLocale = document.querySelector('meta[property="og:locale"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+    const twitterImage = document.querySelector('meta[name="twitter:image"]');
     const themeColor = document.querySelector('meta[name="theme-color"]');
+    const imageUrl = SITE_ORIGIN + "assets/images/opt/profile.jpg";
     if (desc) desc.setAttribute("content", description);
     if (ogTitle) ogTitle.setAttribute("content", ui("meta.title"));
     if (ogDesc) ogDesc.setAttribute("content", description);
-    if (ogLocale) ogLocale.setAttribute("content", state.lang === "ar" ? "ar" : "en");
+    if (ogLocale) ogLocale.setAttribute("content", state.lang === "ar" ? "ar_AR" : "en_US");
+    if (ogUrl) ogUrl.setAttribute("content", SITE_ORIGIN);
+    if (ogImage) ogImage.setAttribute("content", imageUrl);
+    if (twitterTitle) twitterTitle.setAttribute("content", ui("meta.title"));
+    if (twitterDesc) twitterDesc.setAttribute("content", description);
+    if (twitterImage) twitterImage.setAttribute("content", imageUrl);
     if (themeColor) {
       themeColor.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#101010" : "#F5F1E8");
     }
     nav.setAttribute("aria-label", ui("nav.label"));
     document.getElementById("lang-switch").setAttribute("aria-label", ui("langGroup"));
+    renderSchema(description, imageUrl);
+  }
+
+  function renderSchema(description, imageUrl) {
+    const node = document.getElementById("schema-jsonld");
+    if (!node || !content.profile) return;
+    const profile = content.profile;
+    const sameAs = (profile.social || []).map(function (entry) {
+      return safeUrl(entry.url);
+    }).filter(Boolean);
+    const person = {
+      "@type": "Person",
+      "@id": SITE_ORIGIN + "#person",
+      name: text(profile.name),
+      alternateName: profile.signature || text(profile.identity),
+      jobTitle: text(profile.title),
+      image: imageUrl,
+      url: SITE_ORIGIN,
+      worksFor: {
+        "@type": "Organization",
+        name: text(profile.employer)
+      }
+    };
+    if (sameAs.length) person.sameAs = sameAs;
+    const website = {
+      "@type": "WebSite",
+      "@id": SITE_ORIGIN + "#website",
+      name: "AHK Personal Portfolio",
+      url: SITE_ORIGIN,
+      description: description,
+      inLanguage: ["ar", "en"],
+      publisher: { "@id": SITE_ORIGIN + "#person" }
+    };
+    node.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [person, website]
+    });
   }
 
   function renderIdentity() {
@@ -977,6 +1298,7 @@
     renderArticles();
     renderSocial(document.getElementById("hero-social"), "icons");
     renderContact();
+    renderInquiry();
     renderSocial(document.getElementById("footer-social"), "icons");
     syncControls();
   }
@@ -1008,10 +1330,13 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        const box = document.getElementById("lightbox");
-        if (box && !box.hidden) closeLightbox();
-      }
+      if (event.key !== "Escape") return;
+      const showcase = document.getElementById("showcase-dialog");
+      if (showcase && showcase.open) return;
+      const credentials = document.getElementById("credentials-dialog");
+      if (credentials && credentials.open) return;
+      const box = document.getElementById("lightbox");
+      if (box && !box.hidden) closeLightbox();
     });
 
     const lightbox = document.getElementById("lightbox");
@@ -1020,6 +1345,23 @@
     if (lightbox) {
       lightbox.addEventListener("click", function (event) {
         if (event.target === lightbox) closeLightbox();
+      });
+    }
+
+    const showcaseDialog = document.getElementById("showcase-dialog");
+    const showcaseClose = document.getElementById("showcase-close");
+    if (showcaseClose) showcaseClose.addEventListener("click", closeShowcase);
+    if (showcaseDialog) {
+      showcaseDialog.addEventListener("click", function (event) {
+        if (event.target === showcaseDialog) closeShowcase();
+      });
+      showcaseDialog.addEventListener("close", function () {
+        document.body.classList.remove("dialog-open");
+        const trigger = state.showcaseTrigger;
+        state.showcaseTrigger = null;
+        if (trigger && document.contains(trigger) && typeof trigger.focus === "function") {
+          setTimeout(function () { trigger.focus(); }, 0);
+        }
       });
     }
 

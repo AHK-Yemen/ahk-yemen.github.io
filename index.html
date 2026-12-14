@@ -4,16 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>عبدالناصر حسين حميد الخراشي | مدير الشؤون الإدارية</title>
-  <meta name="description" content="الموقع الشخصي لعبدالناصر حسين حميد الخراشي، مدير الشؤون الإدارية لدى شركة ناتكو الاستهلاكية، إحدى شركات مجموعة هائل سعيد أنعم. مسيرة مهنية منذ أبريل 2008، أكثر من 18 عاماً. الموقع لا يمثل الشركة أو المجموعة رسمياً.">
+  <meta name="description" content="الموقع الشخصي لعبدالناصر حسين حميد الخراشي: المسيرة المهنية، والشهادات، والمعرفة، ومنتجات رقمية قيد التطوير مثل AHK AI Command Center وAHK LaunchBench، وخدمات رقمية قيد التجهيز. الموقع لا يقدّم مبيعات ولا يمثل جهة العمل رسمياً.">
   <meta name="theme-color" content="#101010">
+  <link rel="canonical" href="https://ahk-yemen.github.io/">
   <meta property="og:title" content="عبدالناصر حسين حميد الخراشي | مدير الشؤون الإدارية">
-  <meta property="og:description" content="الموقع الشخصي لعبدالناصر حسين حميد الخراشي، مدير الشؤون الإدارية لدى شركة ناتكو الاستهلاكية، إحدى شركات مجموعة هائل سعيد أنعم.">
+  <meta property="og:description" content="الموقع الشخصي لعبدالناصر حسين حميد الخراشي: المسيرة، والشهادات، والمعرفة، ومنتجات رقمية قيد التطوير وخدمات قيد التجهيز. لا مبيعات ولا تمثيل رسمي لجهة العمل.">
   <meta property="og:type" content="profile">
-  <meta property="og:locale" content="ar">
-  <meta property="og:image" content="assets/images/opt/profile.jpg">
+  <meta property="og:url" content="https://ahk-yemen.github.io/">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://ahk-yemen.github.io/assets/images/opt/profile.jpg">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="عبدالناصر حسين حميد الخراشي | مدير الشؤون الإدارية">
+  <meta name="twitter:description" content="الموقع الشخصي لعبدالناصر حسين حميد الخراشي: المسيرة، والشهادات، والمعرفة، ومنتجات رقمية قيد التطوير.">
+  <meta name="twitter:image" content="https://ahk-yemen.github.io/assets/images/opt/profile.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Cpath d='M32 8 50 14v16c0 12-7.2 20.2-18 24-10.8-3.8-18-12-18-24V14z' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='13' font-weight='700' fill='%23D4AF37'%3EAHK%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json" id="schema-jsonld"></script>
   <script>
     (function () {
       try {
@@ -101,7 +108,7 @@
           <p class="slogan" id="hero-slogan">خبرة إدارية ومالية وتقنية برؤية تجمع القيادة والابتكار والتحول الرقمي.</p>
           <p class="lead" id="hero-summary">أجمع بين الخبرة المؤسسية والإدارة الحديثة والابتكار التقني، وأسعى إلى تحويل الأفكار والتقنيات إلى حلول عملية تدعم تطوير الأعمال والكفاءة التشغيلية.</p>
           <div class="actions">
-            <a class="btn btn-solid" href="#career"><span data-t="cta.career">المسيرة المهنية</span></a>
+            <a class="btn btn-solid" href="#digital-products"><span data-t="cta.products">استكشف منتجاتي</span></a>
             <a class="btn btn-line" href="#ecosystem"><span data-t="cta.ecosystem">المنظومة</span></a>
             <a class="btn btn-line" href="#contact"><span data-t="cta.contact">التواصل</span></a>
             <a class="btn btn-line" href="#cv" id="cv-jump"><span data-t="cta.cv">السيرة الذاتية</span></a>
@@ -142,9 +149,11 @@
         <div class="section-head">
           <p class="kicker" data-t="services.kicker">المسار الثاني</p>
           <h2 id="services-title" lang="en" dir="ltr">AHK Digital Services</h2>
-          <p class="lead" data-t="services.lead">مجالات اهتمام مهني قيد التجهيز: التقارير، والأتمتة، والحلول الرقمية. لا تُقدَّم كخدمات مدفوعة، ولا تُذكر تراخيص غير مؤكدة.</p>
+          <p class="lead" data-t="services.lead">مجالات اهتمام مهني في التصميم والأتمتة والذكاء الاصطناعي والتقارير وأدوات إدارة الأعمال.</p>
         </div>
-        <ul class="chips" id="services-areas"></ul>
+        <p class="section-notice" id="services-notice"></p>
+        <div class="cards cards-3 showcase-grid" id="services-root"></div>
+        <ul class="chips" id="services-areas" hidden></ul>
         <div id="gallery-block" hidden>
           <div class="subsection-head">
             <h3 data-t="gallery.title">معرض نماذج Excel</h3>
@@ -161,9 +170,9 @@
         <div class="section-head">
           <p class="kicker" data-t="products.kicker">المسار الثالث</p>
           <h2 id="products-title" lang="en" dir="ltr">AHK Digital Products</h2>
-          <p class="lead" data-t="products.lead">تطبيقات وأنظمة برمجية قيد التطوير والتحسين.</p>
+          <p class="lead" data-t="products.lead">تطبيقات وأنظمة برمجية قيد التطوير والتحسين. غير متاحة للبيع أو الاستخدام العام ما لم يُذكر خلاف ذلك.</p>
         </div>
-        <div class="cards cards-2" id="products-root"></div>
+        <div class="cards cards-3 showcase-grid" id="products-root"></div>
       </div>
     </section>
 
@@ -261,10 +270,23 @@
         <p class="kicker" data-t="contact.kicker">التواصل</p>
         <h2 id="contact-title" data-t="contact.title">التواصل والحسابات</h2>
         <p class="lead" data-t="contact.lead">الحسابات الرسمية المعتمدة.</p>
+        <div class="inquiry-banner" id="inquiry-banner" hidden></div>
         <div id="contact-root"></div>
       </div>
     </section>
   </main>
+
+  <dialog class="cred-dialog showcase-dialog" id="showcase-dialog" aria-labelledby="showcase-dialog-title">
+    <div class="cred-dialog-inner">
+      <div class="cred-dialog-head">
+        <h2 id="showcase-dialog-title"></h2>
+        <button type="button" class="cred-close" id="showcase-close" data-t="products.close">إغلاق</button>
+      </div>
+      <p class="cred-note" id="showcase-dialog-note"></p>
+      <div class="showcase-dialog-body" id="showcase-dialog-body"></div>
+      <div class="showcase-dialog-actions" id="showcase-dialog-actions"></div>
+    </div>
+  </dialog>
 
   <dialog class="cred-dialog" id="credentials-dialog" aria-labelledby="credentials-dialog-title">
     <div class="cred-dialog-inner">
