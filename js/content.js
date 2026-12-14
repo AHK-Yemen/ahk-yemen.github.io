@@ -665,11 +665,121 @@ window.AHK_CONTENT = {
   },
 
   services: {
-    areas: [
-      { ar: "تقارير Excel ودعم القرار", en: "Excel reports and decision support" },
-      { ar: "قراءة البيانات ومؤشراتها", en: "Reading data and its indicators" },
-      { ar: "القوالب وأتمتة الإجراءات", en: "Templates and procedure automation" },
-      { ar: "استخدام الذكاء الاصطناعي بمراجعة بشرية", en: "AI use with human review" }
+    notice: {
+      ar: "مجالات اهتمام مهني قيد التجهيز. لا تُعرض كخدمات مدفوعة جاهزة، ولا تُذكر أسعار أو تراخيص غير مؤكدة.",
+      en: "Professional interest areas in preparation. They are not offered as ready paid services, and no prices or unverified licenses are stated."
+    },
+    items: [
+      {
+        id: "web-apps",
+        icon: "web",
+        title: { ar: "تصميم المواقع والتطبيقات", en: "Website and application design" },
+        summary: {
+          ar: "واجهات ومواقع وتطبيقات بسيطة توضّح الفكرة وتسهّل الاستخدام، مع مراعاة العربية والجوال.",
+          en: "Simple sites and application interfaces that clarify the idea and ease use, with Arabic and mobile in mind."
+        },
+        problem: {
+          ar: "فكرة واضحة تحتاج واجهة مفهومة دون تعقيد تقني على المستخدم.",
+          en: "A clear idea that needs an understandable interface without technical burden on the user."
+        },
+        examples: [
+          { ar: "موقع تعريفي شخصي أو لمنتج قيد التأسيس", en: "A personal or early-product introductory site" },
+          { ar: "لوحة إدخال بسيطة لمهام أو طلبات داخلية", en: "A simple entry screen for internal tasks or requests" },
+          { ar: "صفحة هبوط لفرصة أو مبادرة قيد الدراسة", en: "A landing page for an opportunity or initiative under study" }
+        ],
+        value: {
+          ar: "عرض أوضح للهوية أو الفكرة، ومسار استخدام أقصر للمراجعة والمناقشة.",
+          en: "A clearer presentation of identity or idea, and a shorter path for review and discussion."
+        }
+      },
+      {
+        id: "automation",
+        icon: "automation",
+        title: { ar: "الأتمتة الإدارية", en: "Administrative automation" },
+        summary: {
+          ar: "تحويل الإجراءات المتكررة إلى قوالب ومسارات ثابتة تقلّل إعادة العمل اليدوي.",
+          en: "Turning recurring procedures into templates and fixed paths that reduce repeated manual work."
+        },
+        problem: {
+          ar: "مهام إدارية تتكرر أسبوعياً أو شهرياً وتستهلك وقتاً دون أن تضيف قراراً جديداً.",
+          en: "Administrative tasks that repeat weekly or monthly and consume time without adding a new decision."
+        },
+        examples: [
+          { ar: "قوالب متابعة وجداول إدخال موحّدة", en: "Unified follow-up templates and entry sheets" },
+          { ar: "مسارات مراجعة بخطوات واضحة", en: "Review paths with clear steps" },
+          { ar: "تقليل النسخ المتكرر بين الملفات", en: "Less repeated copying between files" }
+        ],
+        value: {
+          ar: "وقت أقل على التكرار، واتساق أعلى في المخرجات القابلة للمراجعة.",
+          en: "Less time on repetition, and more consistency in reviewable outputs."
+        }
+      },
+      {
+        id: "ai-solutions",
+        icon: "ai",
+        title: { ar: "حلول الذكاء الاصطناعي", en: "AI solutions" },
+        summary: {
+          ar: "توظيف أدوات الذكاء الاصطناعي في صياغة المسودات والتصنيف والمساعدة التشغيلية، مع مراجعة بشرية.",
+          en: "Using AI tools for drafts, classification and operational assistance, with human review."
+        },
+        problem: {
+          ar: "حاجة لتسريع إعداد المسودات أو تنظيم المعلومات دون الاعتماد على الناتج الآلي بلا فحص.",
+          en: "A need to speed up drafts or organize information without relying on machine output unchecked."
+        },
+        examples: [
+          { ar: "مسودات تقارير أو رسائل للمراجعة البشرية", en: "Draft reports or messages for human review" },
+          { ar: "تصنيف ملاحظات أو بنود عمل أولية", en: "Initial classification of notes or work items" },
+          { ar: "مساعدة في تلخيص نصوص طويلة قبل القرار", en: "Help summarizing long texts before a decision" }
+        ],
+        value: {
+          ar: "سرعة أعلى في التحضير، مع بقاء الحكم النهائي بيد الإنسان.",
+          en: "Faster preparation, while the final judgment stays with the person."
+        }
+      },
+      {
+        id: "dashboards",
+        icon: "dashboard",
+        title: { ar: "لوحات المعلومات والتقارير", en: "Dashboards and reports" },
+        summary: {
+          ar: "تقارير ولوحات تُبنى حول السؤال والقرار، لا حول تكديس الأرقام.",
+          en: "Reports and dashboards built around the question and the decision, not around stacking numbers."
+        },
+        problem: {
+          ar: "بيانات متوفرة لكن الصفحة الأولى لا تجيب عن قرار محدد أو استثناء واضح.",
+          en: "Data exists, but the first page does not answer a specific decision or a clear exception."
+        },
+        examples: [
+          { ar: "ملخص شهري يبرز الانحراف لا التفاصيل كلها", en: "A monthly summary that highlights variance, not every detail" },
+          { ar: "لوحة مؤشرات بحدود واضحة للمتابعة", en: "An indicator board with clear follow-up thresholds" },
+          { ar: "تقرير قرار بصفحة أولى قصيرة", en: "A decision report with a short first page" }
+        ],
+        value: {
+          ar: "قراءة أسرع للحالة، ونقاش يتركّز على الاستثناء والخطوة التالية.",
+          en: "A faster reading of the situation, and a discussion focused on the exception and the next step."
+        }
+      },
+      {
+        id: "business-tools",
+        icon: "tools",
+        title: { ar: "تطوير أدوات إدارة الأعمال", en: "Business management tools" },
+        summary: {
+          ar: "أدوات خفيفة لمتابعة الاشتراكات والمهام والفرص والتكاليف داخل نطاق عمل محدد.",
+          en: "Lightweight tools for following subscriptions, tasks, opportunities and costs within a defined work scope."
+        },
+        problem: {
+          ar: "متابعة موزّعة على جداول ومحادثات يصعب جمعها في صورة قرار واحدة.",
+          en: "Follow-up scattered across sheets and chats that is hard to gather into one decision view."
+        },
+        examples: [
+          { ar: "أداة متابعة اشتراكات وتكاليف رقمية", en: "A tool for digital subscriptions and costs" },
+          { ar: "لوحة مقارنة فرص أو أفكار قيد الدراسة", en: "A board for comparing opportunities or ideas under study" },
+          { ar: "سجل مهام ومشاريع صغير قابل للتوسع", en: "A small expandable task and project log" }
+        ],
+        value: {
+          ar: "مركز متابعة أوضح داخل نطاق محدود، دون ادعاء منصة شاملة.",
+          en: "A clearer follow-up center within a limited scope, without claiming a full platform."
+        }
+      }
     ]
   },
 
@@ -729,40 +839,103 @@ window.AHK_CONTENT = {
 
   products: [
     {
-      title: { ar: "AHK Personal Portfolio", en: "AHK Personal Portfolio" },
-      summary: {
-        ar: "الموقع المهني الذي يعرض الهوية والخبرات والمسيرة والملاحظات المعرفية.",
-        en: "The professional site presenting identity, experience, the career path, and knowledge notes."
-      },
-      status: { ar: "منشور", en: "Published" },
-      url: "https://ahk-yemen.github.io/"
-    },
-    {
-      title: { ar: "AHK AI Subscription Manager", en: "AHK AI Subscription Manager" },
-      summary: {
-        ar: "تطبيق لمتابعة اشتراكات الذكاء الاصطناعي والتكاليف والتجديدات. قيد التطوير والتحسين، وغير متاح للاستخدام العام.",
-        en: "An application for following AI subscriptions, costs, and renewals. Under development and refinement, and not available for public use."
-      },
-      status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
-      url: ""
-    },
-    {
+      id: "command-center",
+      icon: "command",
+      statusKey: "development",
       title: { ar: "AHK AI Command Center", en: "AHK AI Command Center" },
-      summary: {
-        ar: "مسار برمجي قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
-        en: "A software track under development and refinement. Its detailed status has not yet been confirmed."
+      tagline: {
+        ar: "مركز متابعة لاشتراكات الذكاء الاصطناعي والمهام والمشاريع والتكاليف.",
+        en: "A follow-up center for AI subscriptions, tasks, projects and costs."
       },
-      status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
+      problem: {
+        ar: "الاشتراكات والمهام والتكاليف تتوزّع على أدوات متعددة، فيصعب رؤية الالتزام الشهري والتنبيهات في مكان واحد.",
+        en: "Subscriptions, tasks and costs are spread across tools, so monthly commitment and alerts are hard to see in one place."
+      },
+      solution: {
+        ar: "واجهة واحدة تجمع الاشتراكات والأرصدة والتنبيهات ومتابعة المهام والمشاريع والتقارير التنفيذية الموجزة.",
+        en: "One interface that brings together subscriptions, balances, alerts, task and project follow-up, and concise executive reports."
+      },
+      features: [
+        { ar: "وحدة إدارة الاشتراكات (Subscription Manager): تسجيل الاشتراكات الرقمية وتواريخ التجديد والتكاليف الدورية", en: "Subscription Manager module: recording digital subscriptions, renewal dates and recurring costs" },
+        { ar: "متابعة الأرصدة والتكاليف في ملخص قابل للمراجعة", en: "Balance and cost follow-up in a reviewable summary" },
+        { ar: "تنبيهات للتجديدات والاستحقاقات القريبة", en: "Alerts for upcoming renewals and due items" },
+        { ar: "سجل مهام ومشاريع مرتبط بمتابعة العمل اليومي", en: "A task and project log linked to day-to-day follow-up" }
+      ],
+      planned: [
+        { ar: "تقارير تنفيذية أوسع ولوحات مقارنة بين الفترات", en: "Broader executive reports and period-comparison boards" },
+        { ar: "ربط أوسع بمصادر بيانات خارجية عند اعتمادها", en: "Wider links to external data sources once approved" }
+      ],
+      modules: [
+        {
+          title: { ar: "وحدة إدارة الاشتراكات", en: "Subscription Manager module" },
+          detail: {
+            ar: "كانت تُعرض سابقاً كمنتج مستقل، وأصبحت وحدة داخل Command Center لمتابعة اشتراكات الذكاء الاصطناعي والتكاليف والتجديدات.",
+            en: "Previously shown as a separate product, now a module inside Command Center for following AI subscriptions, costs and renewals."
+          }
+        }
+      ],
+      image: "",
       url: ""
     },
     {
+      id: "launchbench",
+      icon: "launch",
+      statusKey: "development",
       title: { ar: "AHK LaunchBench", en: "AHK LaunchBench" },
-      summary: {
-        ar: "مسار برمجي قيد التطوير والتحسين. لم تُعتمد حالته التفصيلية بعد.",
-        en: "A software track under development and refinement. Its detailed status has not yet been confirmed."
+      tagline: {
+        ar: "منصة لتقييم الفرص ومقارنة الأفكار قبل الإطلاق.",
+        en: "A platform for evaluating opportunities and comparing ideas before launch."
       },
-      status: { ar: "قيد التطوير والتحسين", en: "Under development and refinement" },
+      problem: {
+        ar: "الأفكار والفرص تُناقش في محادثات متفرقة دون إطار موحّد للمقارنة والجدوى والتحقق من السوق.",
+        en: "Ideas and opportunities are discussed in scattered chats without a shared frame for comparison, feasibility and market checks."
+      },
+      solution: {
+        ar: "مساحة عمل لتسجيل الفرص ومقارنتها ودراسة الجدوى الأولية والتحقق من السوق وتخطيط خطوات الإطلاق.",
+        en: "A workspace to record opportunities, compare them, run early feasibility, check the market and plan launch steps."
+      },
+      features: [
+        { ar: "تسجيل الفرص والأفكار في بطاقات قابلة للمقارنة", en: "Recording opportunities and ideas in comparable cards" },
+        { ar: "معايير أولية للجدوى والمخاطر والمتطلبات", en: "Early criteria for feasibility, risks and requirements" },
+        { ar: "قائمة تحقق للسوق والافتراضات قبل الإطلاق", en: "A market and assumptions checklist before launch" },
+        { ar: "تخطيط خطوات الإطلاق والمتابعة اللاحقة", en: "Planning launch steps and later follow-up" }
+      ],
+      planned: [
+        { ar: "قوالب مقارنة أعمق بين أكثر من فرصة في آن واحد", en: "Deeper comparison templates across several opportunities at once" },
+        { ar: "تصدير ملخص قرار للإطلاق أو التأجيل أو الإيقاف", en: "Exporting a decision summary to launch, defer or stop" }
+      ],
+      modules: [],
+      image: "",
       url: ""
+    },
+    {
+      id: "portfolio",
+      icon: "portfolio",
+      statusKey: "published",
+      title: { ar: "AHK Personal Portfolio", en: "AHK Personal Portfolio" },
+      tagline: {
+        ar: "الموقع المهني المنشور للهوية والمسيرة والمعرفة والمنتجات قيد التطوير.",
+        en: "The published professional site for identity, career path, knowledge and products under development."
+      },
+      problem: {
+        ar: "الحاجة إلى واجهة عامة ثابتة تعرض المسيرة والمنظومة دون خلطها بعروض بيع غير مؤكدة.",
+        en: "The need for a stable public interface that presents the career path and ecosystem without mixing in unverified sales offers."
+      },
+      solution: {
+        ar: "موقع ثابت ثنائي اللغة يعرض الهوية والشهادات والمقالات والمنتجات والخدمات قيد التجهيز.",
+        en: "A bilingual static site presenting identity, credentials, articles, and products and services in preparation."
+      },
+      features: [
+        { ar: "هوية AHK والعربية والإنجليزية والوضعان الفاتح والداكن", en: "AHK identity, Arabic and English, and light and dark modes" },
+        { ar: "المسيرة المهنية والشهادات والملاحظات المعرفية", en: "Career path, credentials and knowledge notes" },
+        { ar: "عرض المنظومة والمنتجات والخدمات بصورة غير تجارية", en: "Ecosystem, products and services presented in non-commercial terms" }
+      ],
+      planned: [
+        { ar: "تفعيل معرض نماذج Excel بعد اعتماد المواد المرئية", en: "Enabling the Excel gallery after visual materials are approved" }
+      ],
+      modules: [],
+      image: "",
+      url: "https://ahk-yemen.github.io/"
     }
   ],
 
@@ -1167,7 +1340,7 @@ window.AHK_CONTENT = {
     ar: {
       meta: {
         title: "عبدالناصر حسين حميد الخراشي | مدير الشؤون الإدارية",
-        description: "الموقع الشخصي لعبدالناصر حسين حميد الخراشي، مدير الشؤون الإدارية لدى شركة ناتكو الاستهلاكية، إحدى شركات مجموعة هائل سعيد أنعم. مسيرة مهنية منذ أبريل 2008، أكثر من 18 عاماً. الموقع لا يمثل الشركة أو المجموعة رسمياً."
+        description: "الموقع الشخصي لعبدالناصر حسين حميد الخراشي: المسيرة المهنية، والشهادات، والمعرفة، ومنتجات رقمية قيد التطوير مثل AHK AI Command Center وAHK LaunchBench، وخدمات رقمية قيد التجهيز. الموقع لا يقدّم مبيعات ولا يمثل جهة العمل رسمياً."
       },
       skip: "تخطي إلى المحتوى",
       nav: {
@@ -1189,7 +1362,7 @@ window.AHK_CONTENT = {
       themeToLight: "تفعيل الوضع الفاتح",
       external: "يفتح في تبويب جديد",
       hero: { kicker: "AHK" },
-      cta: { career: "المسيرة المهنية", ecosystem: "المنظومة", contact: "التواصل", cv: "السيرة الذاتية" },
+      cta: { products: "استكشف منتجاتي", ecosystem: "المنظومة", contact: "التواصل", cv: "السيرة الذاتية" },
       about: { kicker: "نبذة", title: "النبذة المهنية" },
       experience: {
         kicker: "الخبرات",
@@ -1263,12 +1436,37 @@ window.AHK_CONTENT = {
       },
       services: {
         kicker: "المسار الثاني",
-        lead: "مجالات اهتمام مهني قيد التجهيز: التقارير، والأتمتة، والحلول الرقمية. لا تُقدَّم كخدمات مدفوعة، ولا تُذكر تراخيص غير مؤكدة."
+        lead: "مجالات اهتمام مهني في التصميم والأتمتة والذكاء الاصطناعي والتقارير وأدوات إدارة الأعمال.",
+        details: "التفاصيل",
+        close: "إغلاق",
+        problem: "المشكلة",
+        examples: "أمثلة تطبيقية عامة",
+        value: "القيمة المتوقعة",
+        inquire: "استفسار عن هذه الخدمة",
+        dialogNote: "صياغة مهنية عامة. لا أسعار ولا نتائج مضمونة ولا عروض بيع."
       },
       products: {
         kicker: "المسار الثالث",
-        lead: "تطبيقات وأنظمة برمجية قيد التطوير والتحسين.",
-        visit: "عرض الصفحة"
+        lead: "تطبيقات وأنظمة برمجية قيد التطوير والتحسين. غير متاحة للبيع أو الاستخدام العام ما لم يُذكر خلاف ذلك.",
+        details: "التفاصيل",
+        close: "إغلاق",
+        visit: "عرض الصفحة",
+        inquire: "استفسار عن هذا المنتج",
+        problem: "المشكلة",
+        solution: "الحل",
+        features: "خصائص في النسخة قيد التطوير",
+        planned: "مخطط لاحقاً",
+        modules: "الوحدات",
+        dialogNote: "قيد التطوير والتحسين. لا روابط تحميل ولا أسعار ولا ادعاء توفر عام.",
+        status: {
+          development: "قيد التطوير والتحسين",
+          published: "منشور"
+        }
+      },
+      inquiry: {
+        label: "بخصوص",
+        clear: "مسح الاختيار",
+        hint: "يمكنك ذكر هذا الموضوع عند التواصل عبر الحسابات أدناه."
       },
       gallery: {
         title: "نماذج Excel تجريبية",
@@ -1307,7 +1505,7 @@ window.AHK_CONTENT = {
     en: {
       meta: {
         title: "Abdulnaser Hussein Hameed Alkhorashi | Administrative Affairs Manager",
-        description: "Personal site of Abdulnaser Hussein Hameed Alkhorashi, Administrative Affairs Manager at NATCO Consumables Company, a member of Hayel Saeed Anam Group. A professional path since April 2008, more than 18 years. The site does not officially represent the company or the group."
+        description: "Personal site of Abdulnaser Hussein Hameed Alkhorashi: career path, credentials, knowledge notes, digital products under development such as AHK AI Command Center and AHK LaunchBench, and digital services in preparation. The site does not offer sales and does not officially represent the employer."
       },
       skip: "Skip to content",
       nav: {
@@ -1329,7 +1527,7 @@ window.AHK_CONTENT = {
       themeToLight: "Switch to light mode",
       external: "Opens in a new tab",
       hero: { kicker: "AHK" },
-      cta: { career: "Professional path", ecosystem: "Ecosystem", contact: "Contact", cv: "Curriculum vitae" },
+      cta: { products: "Explore My Products", ecosystem: "Ecosystem", contact: "Contact", cv: "Curriculum vitae" },
       about: { kicker: "Profile", title: "Professional profile" },
       experience: {
         kicker: "Expertise",
@@ -1403,12 +1601,37 @@ window.AHK_CONTENT = {
       },
       services: {
         kicker: "Second track",
-        lead: "Professional interests in preparation: reports, automation, and digital solutions. They are not offered as paid services, and unconfirmed licenses are not stated."
+        lead: "Professional interest areas in design, automation, AI, reports and business management tools.",
+        details: "Details",
+        close: "Close",
+        problem: "The problem",
+        examples: "General applied examples",
+        value: "Expected value",
+        inquire: "Inquire about this service",
+        dialogNote: "General professional wording. No prices, guaranteed outcomes or sales offers."
       },
       products: {
         kicker: "Third track",
-        lead: "Applications and software systems under development and refinement.",
-        visit: "Open the page"
+        lead: "Applications and software systems under development and refinement. Not available for sale or public use unless stated otherwise.",
+        details: "Details",
+        close: "Close",
+        visit: "View the page",
+        inquire: "Inquire about this product",
+        problem: "The problem",
+        solution: "The solution",
+        features: "Features in the build under development",
+        planned: "Planned later",
+        modules: "Modules",
+        dialogNote: "Under development and refinement. No download links, prices or claims of public availability.",
+        status: {
+          development: "Under development and refinement",
+          published: "Published"
+        }
+      },
+      inquiry: {
+        label: "About",
+        clear: "Clear selection",
+        hint: "You can mention this topic when contacting through the accounts below."
       },
       gallery: {
         title: "Experimental Excel models",
